@@ -1,5 +1,5 @@
 // ! Seteos de prueba eliminar cuando corresponde
-const categorias = ["Vinos", "Tintos", "Blancos", "Rosados", "Otros"];
+const categorias = ["Tradicionales", "Tintos", "Blancos", "Rosados", "Otros"];
 
 // * Función para dar formato al precio en pesos colombianos
 function formatearPeso(valor) {
