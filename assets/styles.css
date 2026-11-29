@@ -136,31 +136,6 @@ input {
   overflow: hidden;
 }
 
-.hero-content {
-  width: 75%;
-  margin: 0 auto;
-  padding: 1rem 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.hero-content button {
-  color: var(--blanco-marfil);
-  background-color: var(--terracota);
-  border-color: var(--vino-tinto);
-  box-shadow: 0 0 20px var(--vino-tinto);
-}
-
-.hero-content h4 {
-  flex-grow: 1;
-  text-align: center;
-  margin: 0;
-  color: var(--crema-suave);
-  text-shadow: 0 0 6px var(--blanco-marfil);
-}
-
 /* NAVBAR FLOTANTE (JOHAN)*/
 
 /* color en la nav con el efecto cristal */
@@ -260,7 +235,7 @@ input {
 
 /* ESTILOS DE BOTONES */
 
-.btn-terracota {
+.btn-terracota{
   background-color: var(--terracota);
   color: #ffffff;
   border-radius: 20px;
@@ -318,6 +293,26 @@ input {
   transform: scale(1.03);
 }
 /* ESTILOS PARA EL CARRUSEL (ANDRES) SOBRE NOSOTROSS*/
+
+.hero-content {
+  width: 75%;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.hero-content h4 {
+  flex-grow: 0;
+  text-align: center;
+  margin: 0;
+  color: var(--crema-suave);
+  font-size: large;
+}
 
 .categ-vino {
   height: 90vh;
@@ -1001,4 +996,39 @@ input {
   text-transform: uppercase;
   font-weight: 600;
   opacity: 1;
+}
+
+/* (ANDRES) Estilo de degradado para las categorías de INICIO */
+
+.card-categoria {
+    aspect-ratio: 16 / 9;
+    background-color: #1a0609;
+}
+
+.card-categoria img {
+    transition: transform 0.35s ease;
+}
+
+.card-categoria:hover img {
+    transform: scale(1.03);
+}
+
+.overlay-degradado {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.88) 0%,
+        rgba(0, 0, 0, 0.55) 45%,
+        rgba(0, 0, 0, 0) 85%
+    );
+}
+
+.overlay-degradado h3,
+.overlay-degradado p {
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
 }
