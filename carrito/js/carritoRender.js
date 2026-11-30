@@ -217,7 +217,8 @@ document.getElementById("btn-confirmar-pedido")
         // ! Por ahora no se procesa ningún pago.
         // ! Solo se confirma la recepción de la solicitud.
 
-        await vaciarCarrito();
+        // * Se limpia el carrito en localStorage
+        guardarCarrito([]);
 
         actualizarVista();
         renderizarCarritoLateral();
