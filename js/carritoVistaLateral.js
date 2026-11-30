@@ -198,7 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // Sumar cantidad (+)
-        const btnSumar = event.target.closest(".btn-sumar-item");
+        const btnSumar = event.target.closest("#cuerpo-carrito-lateral .btn-sumar-item");
         if (btnSumar) {
             const id = btnSumar.dataset.id;
             const carrito = obtenerCarrito();
@@ -217,7 +217,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // Restar cantidad (-)
-        const btnRestar = event.target.closest(".btn-restar-item");
+        const btnRestar = event.target.closest("#cuerpo-carrito-lateral .btn-restar-item");
         if (btnRestar) {
             const id = btnRestar.dataset.id;
             const carrito = obtenerCarrito();

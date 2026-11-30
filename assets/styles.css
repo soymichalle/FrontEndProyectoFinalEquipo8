@@ -1002,3 +1002,12 @@ input {
   font-weight: 600;
   opacity: 1;
 }
+
+/* MODAL DE CONFIRMACION */
+#modalConfirmarPedido {
+    z-index: 99999 !important;
+}
+
+.modal-backdrop {
+    z-index: 99998 !important;
+}
