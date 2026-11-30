@@ -154,7 +154,7 @@ input {
   left: 50%;
   transform: translateX(-50%);
   width: min(100% - 1rem, 87.5rem);
-  z-index: 99999;
+  z-index: 99990;
 }
 
 .header-flotante-container .navbar>.container {
@@ -1065,12 +1065,14 @@ input {
 }
 
 /* MODAL DE CONFIRMACION */
+.modal,
+#modalEliminar,
 #modalConfirmarPedido {
-    z-index: 99999 !important;
+    z-index: 100000 !important;
 }
 
 .modal-backdrop {
-    z-index: 99998 !important;
+    z-index: 99999 !important;
 }
 
 /* Estilos links*/
