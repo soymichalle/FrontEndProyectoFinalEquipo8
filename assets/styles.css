@@ -1032,3 +1032,12 @@ input {
 .overlay-degradado p {
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
 }
+
+/* MODAL DE CONFIRMACION */
+#modalConfirmarPedido {
+    z-index: 99999 !important;
+}
+
+.modal-backdrop {
+    z-index: 99998 !important;
+}

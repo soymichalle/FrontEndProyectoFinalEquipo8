@@ -17,6 +17,14 @@ export function obtenerCarrito() {
 
 }
 
+// * Función para formatear el precio
+export function formatearPrecio(valor) {
+    return Number(valor).toLocaleString("es-CO", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
 // * Función para guardar el arreglo en localStorage
 export function guardarCarrito(productos) {
 
