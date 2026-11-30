@@ -9,7 +9,7 @@ function eliminarProducto(id) {
     let producto = null;
 
     for (let i = 0; i < productos.length; i++) {
-        if (productos[i].id === id) {
+        if (String(productos[i].id) === String(id)) {
             producto = productos[i];
             break;
         }
@@ -20,7 +20,7 @@ function eliminarProducto(id) {
         return;
     }
 
-    idProductoAEliminar = id;
+    idProductoAEliminar = producto.id;
 
     document.getElementById("nombreProductoEliminar").textContent = producto.nombre;
 
@@ -35,18 +35,17 @@ function confirmarEliminar() {
         mostrarMensaje("No hay producto seleccionado.");
         return;
     }
-    
+
     // * Recuperamos los productos de localStorage
     let productos = JSON.parse(localStorage.getItem("productos")) || [];
 
     let posicion = -1;
     for (let i = 0; i < productos.length; i++) {
-        if (productos[i].id === idProductoAEliminar) {
+        if (String(productos[i].id) === String(idProductoAEliminar)) {
             posicion = i;
             break;
         }
     }
-
 
     if (posicion === -1) {
         mostrarMensaje("El producto no existe o ya fue eliminado.");
@@ -54,8 +53,6 @@ function confirmarEliminar() {
     }
 
     productos.splice(posicion, 1);
-    localStorage.setItem("productos",JSON.stringify(productos));
-
     localStorage.setItem("productos", JSON.stringify(productos));
 
     let modalElemento = document.getElementById("modalEliminar");
@@ -64,12 +61,9 @@ function confirmarEliminar() {
         modal.hide();
     }
 
-
     mostrarMensaje("Producto eliminado exitosamente");
 
-
     idProductoAEliminar = null;
-
 
     mostrarProductos();
 }
@@ -87,16 +81,22 @@ document.addEventListener("DOMContentLoaded", function () {
         botonConfirmar.addEventListener("click", confirmarEliminar);
     }
 
-
     let tabla = document.getElementById("cuerpo-tabla");
     if (tabla !== null) {
         tabla.addEventListener("click", function (evento) {
 
-            if (evento.target.classList.contains("btn-eliminar")) {
+            const botonEliminar = evento.target.closest(".btn-eliminar");
+            if (!botonEliminar) return;
 
-                let id = Number(evento.target.dataset.id);
-                eliminarProducto(id);
+            const fila = botonEliminar.closest("tr");
+            let id = botonEliminar.dataset.id || fila?.dataset.id;
+
+            if (!id || id === "undefined" || id === "null") {
+                mostrarMensaje("Este producto no tiene un ID válido para eliminar.");
+                return;
             }
+
+            eliminarProducto(id);
         });
     }
 });
