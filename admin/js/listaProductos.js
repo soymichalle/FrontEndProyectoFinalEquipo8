@@ -12,6 +12,27 @@ function formatearPeso(valor) {
 
 }
 
+// * Función para obtener ruta de LS o seteadas
+function obtenerRutaImagenAdmin(imagen) {
+
+    if (!imagen) {
+        return "";
+    }
+
+    // Imágenes Base64
+    if (imagen.startsWith("data:")) {
+        return imagen;
+    }
+
+    // URLs externas
+    if (imagen.startsWith("http") || imagen.startsWith("blob:")) {
+        return imagen;
+    }
+
+    // Imágenes almacenadas en assets
+    return `../${imagen.replace(/^\.?\//, "")}`;
+}
+
 // * Función para mostrar los productos en la tabla
 export function mostrarProductos() {
 
@@ -43,7 +64,7 @@ export function mostrarProductos() {
 
         // * Se crea un elemento <tr> para la fila de la tabla
         const fila = document.createElement("tr");
-        
+
         // * Para recuperar el id en btn-editar
         fila.dataset.id = producto.id;
 
@@ -71,7 +92,7 @@ export function mostrarProductos() {
             <td class="campo-stock">${producto.stock}</td>
 
             <td>
-                <img src="${producto.imagen}"  alt="${producto.nombre}" class="imagen-producto">
+                <img src="${obtenerRutaImagenAdmin(producto.imagen)}" alt="${producto.nombre}" class="imagen-producto">
             </td>
 
             <td>
