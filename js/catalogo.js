@@ -2,19 +2,9 @@
 import { notificarExito, notificarError } from "./alertas.js";
 import { agregarProducto } from "../carrito/js/carrito.js";
 import { renderizarCarritoLateral, abrirCarritoLateral } from "./carritoVistaLateral.js";
+import { VINOS_BASE } from "./vinos-base.js";
 
-const VINOS_BASE = [
-    { id: 1, nombre: "Cabernet Sauvignon Reserva", categoria: "Vino Tinto", proveedor: "Viñedo La Unión", precio: 65000, imagen: "./assets/imagenes/catalogo-10vinos/1-png.jpg" },
-    { id: 2, nombre: "Malbec del Valle", categoria: "Vino Tinto", proveedor: "Bodega El Cerrito", precio: 58000, imagen: "./assets/imagenes/catalogo-10vinos/2-jpng.jpg" },
-    { id: 3, nombre: "Merlot Clásico", categoria: "Vino Tinto", proveedor: "Hacienda Santa Elena", precio: 54000, imagen: "./assets/imagenes/catalogo-10vinos/3-png.jpg" },
-    { id: 4, nombre: "Syrah Crianza", categoria: "Vino Tinto", proveedor: "Viñedo Ginebra", precio: 72000, imagen: "./assets/imagenes/catalogo-10vinos/4-png.jpg" },
-    { id: 5, nombre: "Carménère Selección", categoria: "Vino Tinto", proveedor: "Bodega Roldanillo", precio: 69000, imagen: "./assets/imagenes/catalogo-10vinos/5-png.jpg" },
-    { id: 6, nombre: "Pinot Noir Finca", categoria: "Vino Tinto", proveedor: "Viñedo La Unión", precio: 78000, imagen: "./assets/imagenes/catalogo-10vinos/6-png.jpg" },
-    { id: 7, nombre: "Chardonnay Roble", categoria: "Vino Blanco", proveedor: "Bodega El Cerrito", precio: 52000, imagen: "./assets/imagenes/catalogo-10vinos/7-png.jpg" },
-    { id: 8, nombre: "Sauvignon Blanc Fresco", categoria: "Vino Blanco", proveedor: "Hacienda Santa Elena", precio: 49000, imagen: "./assets/imagenes/catalogo-10vinos/8-png.jpg" },
-    { id: 9, nombre: "Rosé de Verano", categoria: "Vino Rosado", proveedor: "Viñedo Ginebra", precio: 55000, imagen: "./assets/imagenes/catalogo-10vinos/9-png.jpg" },
-    { id: 10, nombre: "Gran Reserva Edición", categoria: "Gran Reserva", proveedor: "Bodega Roldanillo", precio: 95000, imagen: "./assets/imagenes/catalogo-10vinos/10-png.jpg" }
-];
+
 
 // Esperar a que cargue la página
 document.addEventListener("DOMContentLoaded", function () {
