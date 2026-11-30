@@ -1,4 +1,4 @@
-os// * Logica de iniciar sesion
+// * Logica de iniciar sesion
 const CLAVE_USUARIOS = "usuarios";
 
 export function obtenerUsuariosRegistrados() {

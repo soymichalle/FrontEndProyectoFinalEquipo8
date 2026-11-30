@@ -6,7 +6,7 @@
 
 @font-face {
   font-family: 'Eugusto';
-  src: url('fonts/Eugusto%20Free%20Font.otf') format('opentype');
+  src: url('../fonts/Eugusto Free Font.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
 }
@@ -481,7 +481,7 @@ input {
 .accordion-body,
 .accordion-item {
   background-color: transparent;
-  color: var(--vino-tinto);
+  color: var(--blanco-marfil);
 }
 
 .accordion-button {
@@ -493,7 +493,7 @@ input {
 .accordion-button:focus {
   box-shadow: none;
   border-color: none;
-  color: var(--terracota);
+  color: var(--crema-suave);
   background-color: rgba(193, 103, 59, 0.08);
 }
 
@@ -505,7 +505,7 @@ input {
   font-family: var(--font-title);
   letter-spacing: 1px;
   font-weight: bold;
-  color: var(--terracota);
+  color: var(--blanco-marfil);
 }
 
 .accordion-body {
@@ -525,9 +525,9 @@ input {
 }
 
 .preguntas {
-  background-color: var(--crema-suave);
+  background-color: var(--vino-tinto);
   border-radius: 24px;
-  color: var(--vino-tinto);
+  color: var(--blanco-marfil);
   border: 1px solid rgba(239, 210, 175, 0.2);
 }
 
@@ -539,12 +539,40 @@ input {
   font-style: italic;
 }
 
+.subtitulo-pre {
+  font-size: 1.45rem;
+  color: var(--verde-oliva);
+}
+
+.accordion-button::after {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%236B8E23'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+.accordion-button:not(.collapsed)::after {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%236B8E23'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+  transform: rotate(-180deg);
+}
+
 /*------ ESTILOS PARA ELEMENTOS DEL FORMULARIO ------*/
 
 .form-label {
   font-family: var(--font-title);
   letter-spacing: 1px;
   font-weight: lighter;
+}
+
+.form-check-input:checked {
+  background-color: var(--verde-oliva);
+  border-color: var(--verde-oliva);
+}
+
+.form-check-input:focus {
+  border-color: var(--verde-oliva);
+  box-shadow: 0 0 0 0.25rem rgba(134, 142, 91, 0.25);
+}
+
+.form-check-label {
+  color: var(--crema-suave);
 }
 
 /* ================= INDEX ================= */
@@ -740,6 +768,17 @@ input {
 
 /* TABLA DE PRODUCTOS - ADMIN */
 
+/*titulo admin  */
+
+.tituloadmin{
+  color: var(--blanco-marfil);
+}
+
+.subtituloadmin{
+  color: var(--verde-oliva);
+}
+
+
 .tabla-contenedor {
   background: rgba(255, 248, 238, 0.95);
   border: 1px solid #d9c0a7;
@@ -818,14 +857,6 @@ input {
 
 #tabla-productos tr>*:last-child {
   border-radius: 0 10px 10px 0;
-}
-
-/* Efecto hover */
-
-#tabla-productos tbody tr:hover td {
-  background-color: var(--blanco-marfil);
-  transition: background-color 0.2s ease;
-  color: var(--vino-tinto);
 }
 
 /* Miniaturas */
@@ -1040,4 +1071,24 @@ input {
 
 .modal-backdrop {
     z-index: 99998 !important;
+}
+
+/* Estilos links*/
+
+.linksri {
+  color: var(--verde-oliva);
+}
+
+/*estilos btn carrito*/
+
+.btn-carrito {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.icono-carrito {
+  width: 20px;
+  height: 40px;
+  object-fit: contain;
 }

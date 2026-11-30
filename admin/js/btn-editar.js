@@ -1,6 +1,5 @@
 document.getElementById("cuerpo-tabla").addEventListener("click", (e) => {
 
-
   const boton = e.target.closest(".btn-editar");
 
   if (!boton) return;
@@ -8,12 +7,17 @@ document.getElementById("cuerpo-tabla").addEventListener("click", (e) => {
   const fila = boton.closest("tr");
 
   // * Recuperamos el ID del producto
-  const idProducto = Number(fila.dataset.id);
+  const idProducto = fila.dataset.id;
 
   // * Recuperamos los productos de localStorage
   let productos = JSON.parse(localStorage.getItem("productos")) || [];
 
-  const productoActual = productos.find(p => p.id === idProducto);
+  const productoActual = productos.find(p => String(p.id) === String(idProducto));
+
+  if (!productoActual) {
+    console.warn("No se encontró el producto con id:", idProducto);
+    return;
+  }
 
   // * Se identifican celdas
   const celdaNombre = fila.querySelector(".campo-nombre");
@@ -28,7 +32,7 @@ document.getElementById("cuerpo-tabla").addEventListener("click", (e) => {
 
     const valNombre = celdaNombre.textContent.trim();
     const valProveedor = celdaProveedor.textContent.trim();
-    const valPrecio = productoActual.precio;
+    const valPrecio = productoActual.precio ?? "";
     const valStock = celdaStock.textContent.trim();
 
     celdaNombre.innerHTML = `<input type="text" class="form-control form-control-sm input-nombre" value="${valNombre}">`;
@@ -51,7 +55,6 @@ document.getElementById("cuerpo-tabla").addEventListener("click", (e) => {
     const nuevoPrecio = Number(fila.querySelector(".input-precio").value);
     const nuevoStock = Number(fila.querySelector(".input-stock").value);
 
-
     if (
       !nuevoNombre ||
       !nuevoProveedor ||
@@ -65,19 +68,12 @@ document.getElementById("cuerpo-tabla").addEventListener("click", (e) => {
       return;
     }
 
-    const productoEncontrado = productos.find(p => p.id === idProducto);
-
-    if (!productoEncontrado) {
-      alert("No se encontró el producto.");
-      return;
-    }
-
     // * Se actualizan sus propiedades
-    productoEncontrado.nombre = nuevoNombre;
-    productoEncontrado.proveedor = nuevoProveedor;
-    productoEncontrado.categoria = nuevaCategoria;
-    productoEncontrado.precio = nuevoPrecio;
-    productoEncontrado.stock = nuevoStock;
+    productoActual.nombre = nuevoNombre;
+    productoActual.proveedor = nuevoProveedor;
+    productoActual.categoria = nuevaCategoria;
+    productoActual.precio = nuevoPrecio;
+    productoActual.stock = nuevoStock;
 
     // * Actualizamos localStorage
     localStorage.setItem("productos", JSON.stringify(productos));
@@ -94,7 +90,7 @@ document.getElementById("cuerpo-tabla").addEventListener("click", (e) => {
     boton.classList.remove("btn-success", "en-edicion");
     boton.classList.add("btn-primary");
 
-    console.log("Producto actualizado con éxito:", productoEncontrado);
+    console.log("Producto actualizado con éxito:", productoActual);
   }
 
 });
