@@ -99,7 +99,7 @@ input {
 }
 
 .texto-crema {
-  color: var(--crema-suave)!important;
+  color: var(--crema-suave) !important;
 }
 
 .texto-blanco {
@@ -107,7 +107,7 @@ input {
 }
 
 .text-align-justify {
-    text-align: justify;
+  text-align: justify;
 }
 
 /* Efecto cristal BoronVino */
@@ -160,7 +160,7 @@ input {
 .header-flotante-container .navbar>.container {
   width: calc(100% - 40px);
   max-width: 80rem;
-  min-height:3rem;
+  min-height: 3rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -185,7 +185,7 @@ input {
   font-size: 0.95rem;
   transition: color 0.3s ease;
   padding-bottom: 4px;
-  
+
 }
 
 /* Línea animada inferior al pasar el cursor */
@@ -235,7 +235,7 @@ input {
 
 /* ESTILOS DE BOTONES */
 
-.btn-terracota{
+.btn-terracota {
   background-color: var(--terracota);
   color: #ffffff;
   border-radius: 20px;
@@ -292,6 +292,7 @@ input {
   color: #a92230;
   transform: scale(1.03);
 }
+
 /* ESTILOS PARA EL CARRUSEL (ANDRES) SOBRE NOSOTROSS*/
 
 .hero-content {
@@ -331,7 +332,7 @@ input {
 
 .carousel-item img:hover {
   transform: scale(1.05);
-} 
+}
 
 #nuestros-vinos {
   background-color: rgba(51, 21, 16, 0.60);
@@ -754,15 +755,15 @@ input {
   min-height: 60vh;
   background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
     url('imagenes/images-fondos/fondobanner.jpg') center/cover no-repeat;
-    /*url('/assets/imagenes/images-fondos/fondobanner.jpg') center/cover no-repeat;*/
+  /*url('/assets/imagenes/images-fondos/fondobanner.jpg') center/cover no-repeat;*/
   padding-top: 80px;
   padding-bottom: 80px;
 }
 
 .pastillaValle {
   background-color: var(--verde-oliva);
-  color: var(--blanco-marfil)!important;
-  font-family: var(--font-subtitle)!important;
+  color: var(--blanco-marfil) !important;
+  font-family: var(--font-subtitle) !important;
   letter-spacing: 0.1rem;
 }
 
@@ -770,11 +771,11 @@ input {
 
 /*titulo admin  */
 
-.tituloadmin{
+.tituloadmin {
   color: var(--blanco-marfil);
 }
 
-.subtituloadmin{
+.subtituloadmin {
   color: var(--verde-oliva);
 }
 
@@ -1032,47 +1033,45 @@ input {
 /* (ANDRES) Estilo de degradado para las categorías de INICIO */
 
 .card-categoria {
-    aspect-ratio: 16 / 9;
-    background-color: #1a0609;
+  aspect-ratio: 16 / 9;
+  background-color: #1a0609;
 }
 
 .card-categoria img {
-    transition: transform 0.35s ease;
+  transition: transform 0.35s ease;
 }
 
 .card-categoria:hover img {
-    transform: scale(1.03);
+  transform: scale(1.03);
 }
 
 .overlay-degradado {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
-    background: linear-gradient(
-        to top,
-        rgba(0, 0, 0, 0.88) 0%,
-        rgba(0, 0, 0, 0.55) 45%,
-        rgba(0, 0, 0, 0) 85%
-    );
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  background: linear-gradient(to top,
+      rgba(0, 0, 0, 0.88) 0%,
+      rgba(0, 0, 0, 0.55) 45%,
+      rgba(0, 0, 0, 0) 85%);
 }
 
 .overlay-degradado h3,
 .overlay-degradado p {
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
 }
 
 /* MODAL DE CONFIRMACION */
 .modal,
 #modalEliminar,
 #modalConfirmarPedido {
-    z-index: 100000 !important;
+  z-index: 100000 !important;
 }
 
 .modal-backdrop {
-    z-index: 99999 !important;
+  z-index: 99999 !important;
 }
 
 /* Estilos links*/
@@ -1082,15 +1081,16 @@ input {
 }
 
 /*estilos btn carrito*/
-
 .btn-carrito {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  position: relative;
   gap: 0.4rem;
 }
 
 .icono-carrito {
-  width: 20px;
-  height: 40px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
 }

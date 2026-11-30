@@ -52,8 +52,9 @@ function renderizarCarrito() {
                                 <button type="button" class="btn btn-outline-light btn-sumar-item" data-id="${producto.id}">+</button>
                             </div>
                             
-                            <button type="button" class="btn btn-sm text-danger p-0 btn-eliminar" data-id="${producto.id}" title="Eliminar producto">
+                            <button type="button" class="btn-eliminar" data-id="${producto.id}" title="Eliminar producto" aria-label="Eliminar producto">
                                 <i class="fa-solid fa-trash"></i>
+                                <span>Eliminar</span>
                             </button>
                         </div>
                     </div>`;
@@ -183,12 +184,50 @@ btnVaciar.addEventListener("click", async () => {
 
 });
 
-btnPagar.addEventListener("click", () => {
+btnPagar.addEventListener("click", async () => {
 
     const carrito = obtenerCarrito();
 
     // * Se evita pedidos vacíos
     if (carrito.length === 0) return;
+
+    // * Se verifica si existe una sesión activa
+    let sesionActiva = null;
+
+    try {
+        sesionActiva = JSON.parse(
+            localStorage.getItem("usuarioSesion")
+        );
+    } catch (error) {
+        console.error("Error al consultar la sesión:", error);
+    }
+
+    // * Si no hay usuario autenticado, se solicita iniciar sesión o registrarse
+    if (!sesionActiva || !sesionActiva.email) {
+
+        const resultado = await Swal.fire({
+            title: "¡Un momento!",
+            text: "Para continuar con tu pedido necesitas iniciar sesión o crear una cuenta.",
+            icon: "info",
+            showCancelButton: true,
+            showDenyButton: true,
+            confirmButtonText: "Iniciar sesión",
+            denyButtonText: "Registrarme",
+            cancelButtonText: "Ahora no",
+            confirmButtonColor: "#8B3A3A",
+            denyButtonColor: "#6B705C"
+        });
+
+        if (resultado.isConfirmed) {
+            window.location.href = "../iniciar-sesion/iniciar-sesion.html";
+        } else if (resultado.isDenied) {
+            window.location.href = "../registro/registro.html";
+        }
+
+        return;
+    }
+
+    // * Si está autenticado, continúa el proceso normal
 
     // * aqui cantidad total de unidades
     const cantidadProductos = carrito.reduce(
