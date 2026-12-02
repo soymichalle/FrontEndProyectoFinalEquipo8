@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Sobre nosotros | BoronVino</title>
+    <title>Contactanos | BoronVino</title>
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,13 +80,17 @@
 
                     <ul class="navbar-nav mx-auto nav-links-bv">
                         <li class="nav-item">
-                            <a class="nav-link" href="index.html">Inicio</a>
+                            <a class="texto-blanco nav-link" href="index.html">Inicio</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="sobre-nosotros.html">Sobre nosotros</a>
+                            <a class="texto-blanco nav-link" href="catalogo.html">Catálogo</a>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a class="texto-blanco nav-link" href="sobre-nosotros.html">Sobre nosotros</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="contactanos.html">Contacto</a>
+                            <a class="texto-blanco nav-link" href="contactanos.html">Contacto</a>
                         </li>
                     </ul>
 
@@ -98,18 +102,19 @@
                           <span class="btn-login-texto">Iniciar sesión</span>
                         </a>
 
-                       <a id="btnRegistroNav" href="registro/registro.html" class="btn btn-outline-light btn-sm">
-                          Registrarse
-                       </a>
+                       <a id="btnRegistroNav" href="registro/registro.html" class="btn btn-terracota">
+                            <i class="fa-solid fa-user-plus"></i>
+                            Registrarse
+                        </a>
 
                        <button id="btnLogoutNav" type="button" class="btn btn-outline-light btn-sm d-none">
                            Cerrar sesión
                        </button>
 
                        <a href="carrito/carrito.html" class="btn btn-terracota position-relative btn-carrito"
-                           aria-label="Carrito de compras, 0 productos">
-                           <i class="fa-solid fa-cart-shopping"></i>
-                           <span class="carrito-badge">0</span>
+                            aria-label="Carrito de compras, 0 productos">
+                            <img src="assets/imagenes/iconos/botellaVino.svg" alt="Carrito" class="icono-carrito">
+                            <span class="carrito-badge">0</span>
                         </a>
                   </div>
                 </div>
@@ -127,19 +132,19 @@
 
                 <hr class="w-80 mx-auto my-3">
 
-                <h2 class="text-center small">Para Artesanos y Productores</h2>
+                <h2 class="text-center subtitulo-pre">Para Artesanos y Productores</h2>
 
                 <div class="accordion" id="accordionExample">
 
                     <div class="accordion-item">
                         <h2 class="accordion-header">
-                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
-                                data-bs-target="#abrir1" aria-expanded="true" aria-controls="abrir1">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#abrir1" aria-expanded="false" aria-controls="abrir1">
                                 ¿Cómo puedo publicar mis vinos artesanales en BoronVino si soy productor del Valle del
                                 Cauca?
                             </button>
                         </h2>
-                        <div id="abrir1" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+                        <div id="abrir1" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
                             <div class="accordion-body">
                                 Como nosotros nos encargamos de curar y gestionar el catálogo directamente, solo debes
                                 ponerte en contacto con nuestro
@@ -191,7 +196,7 @@
 
                     <hr class="w-80 mx-auto my-3">
 
-                    <h2 class="text-center small p-4">Para Amantes del Vino</H2>
+                    <h2 class="text-center subtitulo-pre">Para Amantes del Vino</H2>
 
                     <div class="accordion-item">
                         <h2 class="accordion-header">
@@ -391,8 +396,7 @@
 
     <!-- Nuestros JS -->
     <script src="js/contact.js"></script>
-    <script type="module" src="./js/navbarSesion.js"></script>
-
+    <script type="module" src="./js/sesion.js"></script>
 
 </body>
 

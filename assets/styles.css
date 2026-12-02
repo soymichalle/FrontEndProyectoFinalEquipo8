@@ -6,7 +6,7 @@
 
 @font-face {
   font-family: 'Eugusto';
-  src: url('fonts/Eugusto%20Free%20Font.otf') format('opentype');
+  src: url('../fonts/Eugusto Free Font.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
 }
@@ -99,11 +99,15 @@ input {
 }
 
 .texto-crema {
-  color: var(--crema-suave)!important;
+  color: var(--crema-suave) !important;
 }
 
 .texto-blanco {
   color: var(--blanco-marfil);
+}
+
+.text-align-justify {
+  text-align: justify;
 }
 
 /* Efecto cristal BoronVino */
@@ -132,31 +136,6 @@ input {
   overflow: hidden;
 }
 
-.hero-content {
-  width: 75%;
-  margin: 0 auto;
-  padding: 1rem 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.hero-content button {
-  color: var(--blanco-marfil);
-  background-color: var(--terracota);
-  border-color: var(--vino-tinto);
-  box-shadow: 0 0 20px var(--vino-tinto);
-}
-
-.hero-content h4 {
-  flex-grow: 1;
-  text-align: center;
-  margin: 0;
-  color: var(--crema-suave);
-  text-shadow: 0 0 6px var(--blanco-marfil);
-}
-
 /* NAVBAR FLOTANTE (JOHAN)*/
 
 /* color en la nav con el efecto cristal */
@@ -175,13 +154,13 @@ input {
   left: 50%;
   transform: translateX(-50%);
   width: min(100% - 1rem, 87.5rem);
-  z-index: 99999;
+  z-index: 99990;
 }
 
 .header-flotante-container .navbar>.container {
   width: calc(100% - 40px);
   max-width: 80rem;
-  min-height:3rem;
+  min-height: 3rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -206,7 +185,7 @@ input {
   font-size: 0.95rem;
   transition: color 0.3s ease;
   padding-bottom: 4px;
-  
+
 }
 
 /* Línea animada inferior al pasar el cursor */
@@ -313,7 +292,33 @@ input {
   color: #a92230;
   transform: scale(1.03);
 }
+
 /* ESTILOS PARA EL CARRUSEL (ANDRES) SOBRE NOSOTROSS*/
+
+.hero-content {
+  width: 75%;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+.hero-content h4 {
+  flex-grow: 0;
+  text-align: center;
+  margin: 0;
+  color: var(--crema-suave);
+  font-size: large;
+}
+
+.categ-vino {
+  height: 90vh;
+  width: 67vw;
+}
 
 .carousel-item img {
   object-fit: contain;
@@ -327,7 +332,7 @@ input {
 
 .carousel-item img:hover {
   transform: scale(1.05);
-} 
+}
 
 #nuestros-vinos {
   background-color: rgba(51, 21, 16, 0.60);
@@ -477,7 +482,7 @@ input {
 .accordion-body,
 .accordion-item {
   background-color: transparent;
-  color: var(--vino-tinto);
+  color: var(--blanco-marfil);
 }
 
 .accordion-button {
@@ -489,7 +494,7 @@ input {
 .accordion-button:focus {
   box-shadow: none;
   border-color: none;
-  color: var(--terracota);
+  color: var(--crema-suave);
   background-color: rgba(193, 103, 59, 0.08);
 }
 
@@ -501,7 +506,7 @@ input {
   font-family: var(--font-title);
   letter-spacing: 1px;
   font-weight: bold;
-  color: var(--terracota);
+  color: var(--blanco-marfil);
 }
 
 .accordion-body {
@@ -521,9 +526,9 @@ input {
 }
 
 .preguntas {
-  background-color: var(--crema-suave);
+  background-color: var(--vino-tinto);
   border-radius: 24px;
-  color: var(--vino-tinto);
+  color: var(--blanco-marfil);
   border: 1px solid rgba(239, 210, 175, 0.2);
 }
 
@@ -535,12 +540,40 @@ input {
   font-style: italic;
 }
 
+.subtitulo-pre {
+  font-size: 1.45rem;
+  color: var(--verde-oliva);
+}
+
+.accordion-button::after {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%236B8E23'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+.accordion-button:not(.collapsed)::after {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%236B8E23'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+  transform: rotate(-180deg);
+}
+
 /*------ ESTILOS PARA ELEMENTOS DEL FORMULARIO ------*/
 
 .form-label {
   font-family: var(--font-title);
   letter-spacing: 1px;
   font-weight: lighter;
+}
+
+.form-check-input:checked {
+  background-color: var(--verde-oliva);
+  border-color: var(--verde-oliva);
+}
+
+.form-check-input:focus {
+  border-color: var(--verde-oliva);
+  box-shadow: 0 0 0 0.25rem rgba(134, 142, 91, 0.25);
+}
+
+.form-check-label {
+  color: var(--crema-suave);
 }
 
 /* ================= INDEX ================= */
@@ -722,19 +755,30 @@ input {
   min-height: 60vh;
   background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
     url('imagenes/images-fondos/fondobanner.jpg') center/cover no-repeat;
-    /*url('/assets/imagenes/images-fondos/fondobanner.jpg') center/cover no-repeat;*/
+  /*url('/assets/imagenes/images-fondos/fondobanner.jpg') center/cover no-repeat;*/
   padding-top: 80px;
   padding-bottom: 80px;
 }
 
 .pastillaValle {
   background-color: var(--verde-oliva);
-  color: var(--blanco-marfil)!important;
-  font-family: var(--font-subtitle)!important;
+  color: var(--blanco-marfil) !important;
+  font-family: var(--font-subtitle) !important;
   letter-spacing: 0.1rem;
 }
 
 /* TABLA DE PRODUCTOS - ADMIN */
+
+/*titulo admin  */
+
+.tituloadmin {
+  color: var(--blanco-marfil);
+}
+
+.subtituloadmin {
+  color: var(--verde-oliva);
+}
+
 
 .tabla-contenedor {
   background: rgba(255, 248, 238, 0.95);
@@ -814,14 +858,6 @@ input {
 
 #tabla-productos tr>*:last-child {
   border-radius: 0 10px 10px 0;
-}
-
-/* Efecto hover */
-
-#tabla-productos tbody tr:hover td {
-  background-color: var(--blanco-marfil);
-  transition: background-color 0.2s ease;
-  color: var(--vino-tinto);
 }
 
 /* Miniaturas */
@@ -992,4 +1028,69 @@ input {
   text-transform: uppercase;
   font-weight: 600;
   opacity: 1;
+}
+
+/* (ANDRES) Estilo de degradado para las categorías de INICIO */
+
+.card-categoria {
+  aspect-ratio: 16 / 9;
+  background-color: #1a0609;
+}
+
+.card-categoria img {
+  transition: transform 0.35s ease;
+}
+
+.card-categoria:hover img {
+  transform: scale(1.03);
+}
+
+.overlay-degradado {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  background: linear-gradient(to top,
+      rgba(0, 0, 0, 0.88) 0%,
+      rgba(0, 0, 0, 0.55) 45%,
+      rgba(0, 0, 0, 0) 85%);
+}
+
+.overlay-degradado h3,
+.overlay-degradado p {
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* MODAL DE CONFIRMACION */
+.modal,
+#modalEliminar,
+#modalConfirmarPedido {
+  z-index: 100000 !important;
+}
+
+.modal-backdrop {
+  z-index: 99999 !important;
+}
+
+/* Estilos links*/
+
+.linksri {
+  color: var(--verde-oliva);
+}
+
+/*estilos btn carrito*/
+.btn-carrito {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  gap: 0.4rem;
+}
+
+.icono-carrito {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
 }

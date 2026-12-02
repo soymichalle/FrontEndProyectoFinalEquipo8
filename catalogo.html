@@ -46,38 +46,45 @@
 
                     <ul class="navbar-nav mx-auto nav-links-bv">
                         <li class="nav-item">
-                            <a class="nav-link" href="index.html">Inicio</a>
+                            <a class="texto-blanco nav-link" href="index.html">Inicio</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="sobre-nosotros.html">Sobre nosotros</a>
+                            <a class="texto-blanco nav-link" href="catalogo.html">Catálogo</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="texto-blanco nav-link" href="sobre-nosotros.html">Sobre nosotros</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="contactanos.html">Contacto</a>
+                            <a class="texto-blanco nav-link" href="contactanos.html">Contacto</a>
                         </li>
                     </ul>
 
                     <div class="nav-acciones d-flex align-items-center gap-2">
-                       <span id="navSaludo" class="text-white small fw-semibold d-none"></span>
+                        <span id="navSaludo" class="text-white small fw-semibold d-none"></span>
 
-                       <a id="btnLoginNav" href="iniciar-sesion/iniciar-sesion.html" class="btn btn-terracota" aria-label="Iniciar sesión">
-                           <i class="fa-solid fa-user"></i>
-                           <span class="btn-login-texto">Iniciar sesión</span>
-                       </a>
-
-                       <a id="btnRegistroNav" href="registro/registro.html" class="btn btn-outline-light btn-sm">
-                            Registrarse
+                        <a id="btnLoginNav" href="iniciar-sesion/iniciar-sesion.html" class="btn btn-terracota"
+                            aria-label="Iniciar sesión">
+                            <i class="fa-solid fa-user"></i>
+                            <span class="btn-login-texto">Iniciar sesión</span>
                         </a>
 
-                       <button id="btnLogoutNav" type="button" class="btn btn-outline-light btn-sm d-none">
-                           Cerrar sesión
-                       </button>
+                        <a id="btnRegistroNav" href="registro/registro.html" class="btn btn-terracota">
+                            <i class="fa-solid fa-user-plus"></i>
+                            Registrarse
+                        </a>
+                                                
+                        <button id="btnLogoutNav" type="button" class="btn btn-eliminar d-none">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Cerrar sesión
+                        </button>
 
-                       <a href="carrito/carrito.html" class="btn btn-terracota position-relative btn-carrito"
-                           aria-label="Carrito de compras, 0 productos">
-                           <i class="fa-solid fa-cart-shopping"></i>
-                           <span class="carrito-`">0</span>
-                       </a>
-                  </div>
+                        <a href="carrito/carrito.html" class="btn btn-terracota position-relative btn-carrito"
+                            aria-label="Carrito de compras, 0 productos">
+                            <img src="assets/imagenes/iconos/botellaVino.svg" alt="Carrito" class="icono-carrito">
+                            <span class="carrito-badge">0</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </nav>
@@ -107,10 +114,75 @@
 
                     <!-- FILTROS -->
                     <aside class="col-12 col-lg-3">
-                        <div class="filtros-catalogo p-3 rounded-4">
-                            <!-- Filtros de categoría -->
-                            <!-- Filtro de precio -->
-                            <!-- Filtros de proveedor/empresa y eso -->
+                        <div class="cristal p-3 rounded-4">
+
+                            <!-- ENCABEZADO -->
+                            <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+                                <h5 class="fw-bold mb-0 texto-crema">
+                                    <i class="bi bi-filter-left me-2"></i>Filtros
+                                </h5>
+                                <button type="button" id="btn-limpiar-filtros"
+                                    class="btn btn-link text-decoration-underline texto-blanco p-0">
+                                    Limpiar todo
+                                </button>
+                            </div>
+
+                            <!-- CATEGORÍA -->
+                            <div class="mb-3 border-bottom pb-3">
+                                <h6 class="fw-bold mb-2">Categoría</h6>
+
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="tradicionales" name="categoria">
+                                    <label class="form-check-label" for="tradicionales">Tradicionales</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="tintos" name="categoria">
+                                    <label class="form-check-label" for="tintos">Tintos</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="blancos" name="categoria">
+                                    <label class="form-check-label" for="blancos">Blancos</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="rosados" name="categoria">
+                                    <label class="form-check-label" for="rosados">Rosados</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="espumosos" name="categoria">
+                                    <label class="form-check-label" for="espumosos">Espumosos</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="otros" name="categoria">
+                                    <label class="form-check-label" for="otros">Otros</label>
+                                </div>
+                            </div>
+
+                            <!-- PRECIO -->
+                            <div class="mb-3 border-bottom pb-3">
+                                <h6 class="fw-bold mb-3">Precio</h6>
+
+                                <input type="range" class="form-range" id="filtro-precio" min="10000" max="150000"
+                                    step="5000" value="150000">
+
+                                <div class="d-flex justify-content-between fw-semibold">
+                                    <span>$ 10.000</span>
+                                    <span id="precio-seleccionado">$ 150.000</span>
+                                </div>
+                            </div>
+
+                            <!-- BODEGAS -->
+                            <div class="mb-2">
+                                <h6 class="fw-bold mb-2">Bodega</h6>
+                                <div id="contenedor-proveedores">
+                                    <!-- Los proveedores se generan del js -->
+                                </div>
+                            </div>
+
                         </div>
                     </aside>
 
@@ -122,7 +194,8 @@
 
                             <!-- Caja para buscar -->
                             <div class="col-12 col-md-6">
-                                <input type="search" id="input-buscar-catalogo" class="form-control" placeholder="Buscar un vino...">
+                                <input type="search" id="input-buscar-catalogo" class="form-control"
+                                    placeholder="Buscar un vino...">
                             </div>
 
                             <!-- Botón de búsqueda con icono -->
@@ -133,7 +206,7 @@
 
                             </div>
 
-                          <!-- Selector de ordenamiento -->
+                            <!-- Selector de ordenamiento -->
                             <div class="col-12 col-md-4">
                                 <select id="select-ordenar-catalogo" class="form-select">
                                     <option value="recientes">Más recientes</option>
@@ -144,14 +217,14 @@
 
                         </div>
 
-                     <!-- TARJETAS -->
+                        <!-- TARJETAS -->
                         <div class="row g-4" id="catalogo-productos">
                             <!-- AQUI SE CREAN LOS PRODUCTOS DESDE EL JS-->
                             <!-- ID para btn carrito: btnAddCarrito -->
                         </div>
-    </section>
+        </section>
 
-</main>
+    </main>
 
     <!-- FOOTER -->
     <footer class="footer-boronvino cristal mt-4 py-3">
@@ -171,9 +244,12 @@
                     <ul class="list-inline mb-0 small footer-menu">
                         <li class="list-inline-item mx-2"><a href="index.html" class="footer-link">Inicio</a></li>
                         <li class="list-inline-item mx-2"><a href="catalogo.html" class="footer-link">Catálogo</a></li>
-                        <li class="list-inline-item mx-2"><a href="sobre-nosotros.html" class="footer-link">Nosotros</a></li>
-                        <li class="list-inline-item mx-2"><a href="contactanos.html" class="footer-link">Contáctenos</a></li>
-                        <li class="list-inline-item mx-2"><a href="registro/registro.html" class="footer-link">Registro</a></li>
+                        <li class="list-inline-item mx-2"><a href="sobre-nosotros.html" class="footer-link">Nosotros</a>
+                        </li>
+                        <li class="list-inline-item mx-2"><a href="contactanos.html" class="footer-link">Contáctenos</a>
+                        </li>
+                        <li class="list-inline-item mx-2"><a href="registro/registro.html"
+                                class="footer-link">Registro</a></li>
                     </ul>
                 </div>
 
@@ -184,10 +260,14 @@
                     </p>
                     <div class="d-flex justify-content-center justify-content-md-end align-items-center gap-3">
                         <div class="footer-social">
-                            <a href="#" target="_blank" class="footer-link me-2" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                            <a href="#" target="_blank" class="footer-link me-2" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                            <a href="#" target="_blank" class="footer-link me-2" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-                            <a href="#" target="_blank" class="footer-link" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                            <a href="#" target="_blank" class="footer-link me-2" aria-label="Instagram"><i
+                                    class="fa-brands fa-instagram"></i></a>
+                            <a href="#" target="_blank" class="footer-link me-2" aria-label="Facebook"><i
+                                    class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" target="_blank" class="footer-link me-2" aria-label="TikTok"><i
+                                    class="fa-brands fa-tiktok"></i></a>
+                            <a href="#" target="_blank" class="footer-link" aria-label="WhatsApp"><i
+                                    class="fa-brands fa-whatsapp"></i></a>
                         </div>
                         <a href="catalogo.html" class="btn btn-sm btn-terracota">Visitar Tienda</a>
                     </div>
@@ -198,22 +278,23 @@
             <hr class="my-2 footer-divider">
 
             <div class="text-center">
-                <p class="m-0 small footer-copy">&copy; 2026 BoronVino · Valle del Cauca, Colombia · Todos los derechos reservados.</p>
+                <p class="m-0 small footer-copy">&copy; 2026 BoronVino · Valle del Cauca, Colombia · Todos los derechos
+                    reservados.</p>
             </div>
         </div>
     </footer>
 
     <!-- Bootstrap JS -->
-     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Nuestros JS -->
     <script type="module" src="js/catalogo.js"></script>
     <script type="module" src="js/carritoVistaLateral.js"></script>
 
     <!-- SWEET ALERT JIJIJIJI -->
-     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-     <script type="module" src="./js/navbarSesion.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="module" src="./js/sesion.js"></script>
 
-  </body>
+</body>
 
 </html>

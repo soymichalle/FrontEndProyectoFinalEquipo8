@@ -1,100 +1,116 @@
-document.getElementById("cuerpo-tabla").addEventListener("click", (e) => {
+import { mostrarProductos } from "./listaProductos.js";
 
+const cuerpoTabla = document.getElementById("cuerpo-tabla");
 
-  const boton = e.target.closest(".btn-editar");
+if (cuerpoTabla) {
+  cuerpoTabla.addEventListener("click", (e) => {
 
-  if (!boton) return;
+    const boton = e.target.closest(".btn-editar");
 
-  const fila = boton.closest("tr");
+    if (!boton) return;
 
-  // * Recuperamos el ID del producto
-  const idProducto = Number(fila.dataset.id);
+    const fila = boton.closest("tr");
+    if (!fila) return;
 
-  // * Recuperamos los productos de localStorage
-  let productos = JSON.parse(localStorage.getItem("productos")) || [];
+    // * Recuperamos el ID del producto
+    const idProducto = fila.dataset.id ?? boton.dataset.id;
 
-  const productoActual = productos.find(p => p.id === idProducto);
+    // * Recuperamos los productos de localStorage
+    let productos = JSON.parse(localStorage.getItem("productos")) || [];
 
-  // * Se identifican celdas
-  const celdaNombre = fila.querySelector(".campo-nombre");
-  const celdaProveedor = fila.querySelector(".campo-proveedor");
-  const selectCategoria = fila.querySelector(".campo-categoria select");
-  const celdaPrecio = fila.querySelector(".campo-precio");
-  const celdaStock = fila.querySelector(".campo-stock");
+    const productoActual = productos.find(p => String(p.id) === String(idProducto));
 
-  const enEdicion = boton.classList.contains("en-edicion");
-
-  if (!enEdicion) {
-
-    const valNombre = celdaNombre.textContent.trim();
-    const valProveedor = celdaProveedor.textContent.trim();
-    const valPrecio = productoActual.precio;
-    const valStock = celdaStock.textContent.trim();
-
-    celdaNombre.innerHTML = `<input type="text" class="form-control form-control-sm input-nombre" value="${valNombre}">`;
-    celdaProveedor.innerHTML = `<input type="text" class="form-control form-control-sm input-proveedor" value="${valProveedor}">`;
-
-    selectCategoria.removeAttribute("disabled");
-
-    celdaPrecio.innerHTML = `<input type="number" class="form-control form-control-sm input-precio" value="${valPrecio}">`;
-    celdaStock.innerHTML = `<input type="number" class="form-control form-control-sm input-stock" value="${valStock}">`;
-
-    boton.textContent = "Guardar";
-    boton.classList.remove("btn-primary");
-    boton.classList.add("btn-success", "en-edicion");
-
-  } else {
-
-    const nuevoNombre = fila.querySelector(".input-nombre").value.trim();
-    const nuevoProveedor = fila.querySelector(".input-proveedor").value.trim();
-    const nuevaCategoria = selectCategoria.value;
-    const nuevoPrecio = Number(fila.querySelector(".input-precio").value);
-    const nuevoStock = Number(fila.querySelector(".input-stock").value);
-
-
-    if (
-      !nuevoNombre ||
-      !nuevoProveedor ||
-      !nuevaCategoria ||
-      !Number.isFinite(nuevoPrecio) ||
-      nuevoPrecio <= 0 ||
-      !Number.isInteger(nuevoStock) ||
-      nuevoStock < 0
-    ) {
-      alert("Por favor, completa todos los campos correctamente.");
+    if (!productoActual) {
+      console.warn("No se encontró el producto con id:", idProducto);
       return;
     }
 
-    const productoEncontrado = productos.find(p => p.id === idProducto);
+    // * Se identifican celdas
+    const celdaNombre = fila.querySelector(".campo-nombre");
+    const celdaProveedor = fila.querySelector(".campo-proveedor");
+    const selectCategoria = fila.querySelector(".campo-categoria select");
+    const celdaPrecio = fila.querySelector(".campo-precio");
+    const celdaStock = fila.querySelector(".campo-stock");
 
-    if (!productoEncontrado) {
-      alert("No se encontró el producto.");
-      return;
+    const enEdicion = boton.classList.contains("en-edicion");
+
+    if (!enEdicion) {
+
+      const valNombre = productoActual.nombre ?? celdaNombre.textContent.trim();
+      const valProveedor = productoActual.proveedor ?? celdaProveedor.textContent.trim();
+      const valPrecio = productoActual.precio ?? "";
+      const valStock = productoActual.stock ?? celdaStock.textContent.trim();
+
+      celdaNombre.innerHTML = `<input type="text" class="form-control form-control-sm input-nombre">`;
+      celdaProveedor.innerHTML = `<input type="text" class="form-control form-control-sm input-proveedor">`;
+
+      // * Se asignan los valores por propiedad para evitar problemas si hay comillas
+      fila.querySelector(".input-nombre").value = valNombre;
+      fila.querySelector(".input-proveedor").value = valProveedor;
+
+      if (selectCategoria) {
+        selectCategoria.removeAttribute("disabled");
+      }
+
+      celdaPrecio.innerHTML = `<input type="number" class="form-control form-control-sm input-precio">`;
+      celdaStock.innerHTML = `<input type="number" class="form-control form-control-sm input-stock">`;
+
+      fila.querySelector(".input-precio").value = valPrecio;
+      fila.querySelector(".input-stock").value = valStock;
+
+      boton.textContent = "Guardar";
+      boton.classList.remove("btn-primary");
+      boton.classList.add("btn-success", "en-edicion");
+
+    } else {
+
+      const inputNombre = fila.querySelector(".input-nombre");
+      const inputProveedor = fila.querySelector(".input-proveedor");
+      const inputPrecio = fila.querySelector(".input-precio");
+      const inputStock = fila.querySelector(".input-stock");
+
+      const nuevoNombre = inputNombre ? inputNombre.value.trim() : "";
+      const nuevoProveedor = inputProveedor ? inputProveedor.value.trim() : "";
+      const nuevaCategoria = selectCategoria ? selectCategoria.value : "";
+      const nuevoPrecio = inputPrecio ? Number(inputPrecio.value) : NaN;
+      const nuevoStock = inputStock ? Number(inputStock.value) : NaN;
+
+      if (
+        !nuevoNombre ||
+        !nuevoProveedor ||
+        !nuevaCategoria ||
+        !Number.isFinite(nuevoPrecio) ||
+        nuevoPrecio <= 0 ||
+        !Number.isInteger(nuevoStock) ||
+        nuevoStock < 0
+      ) {
+        alert("Por favor, completa todos los campos correctamente.");
+        return;
+      }
+
+      // * Se actualizan sus propiedades
+      productoActual.nombre = nuevoNombre;
+      productoActual.proveedor = nuevoProveedor;
+      productoActual.categoria = nuevaCategoria;
+      productoActual.precio = nuevoPrecio;
+      productoActual.stock = nuevoStock;
+
+      // * Actualizamos localStorage
+      localStorage.setItem("productos", JSON.stringify(productos));
+
+      if (selectCategoria) {
+        selectCategoria.setAttribute("disabled", "true");
+      }
+
+      boton.textContent = "Editar";
+      boton.classList.remove("btn-success", "en-edicion");
+      boton.classList.add("btn-primary");
+
+      // * Se vuelve a renderizar la tabla para mantener formato y datos sincronizados
+      mostrarProductos();
+
+      console.log("Producto actualizado con éxito:", productoActual);
     }
 
-    // * Se actualizan sus propiedades
-    productoEncontrado.nombre = nuevoNombre;
-    productoEncontrado.proveedor = nuevoProveedor;
-    productoEncontrado.categoria = nuevaCategoria;
-    productoEncontrado.precio = nuevoPrecio;
-    productoEncontrado.stock = nuevoStock;
-
-    // * Actualizamos localStorage
-    localStorage.setItem("productos", JSON.stringify(productos));
-
-    celdaNombre.textContent = nuevoNombre;
-    celdaProveedor.textContent = nuevoProveedor;
-
-    selectCategoria.setAttribute("disabled", "true");
-
-    celdaPrecio.textContent = nuevoPrecio;
-    celdaStock.textContent = nuevoStock;
-
-    boton.textContent = "Editar";
-    boton.classList.remove("btn-success", "en-edicion");
-    boton.classList.add("btn-primary");
-
-    console.log("Producto actualizado con éxito:", productoEncontrado);
-  }
-
-});
+  });
+}

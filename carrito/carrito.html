@@ -19,6 +19,8 @@
 
     <!-- Estilos propios -->
     <link href="../assets/styles.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
@@ -41,38 +43,44 @@
 
                     <ul class="navbar-nav mx-auto nav-links-bv">
                         <li class="nav-item">
-                            <a class="nav-link" href="../index.html">Inicio</a>
+                            <a class="texto-blanco nav-link" href="../index.html">Inicio</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="../sobre-nosotros.html">Sobre nosotros</a>
+                            <a class="texto-blanco nav-link" href="../catalogo.html">Catálogo</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="../contactanos.html">Contacto</a>
+                            <a class="texto-blanco nav-link" href="../sobre-nosotros.html">Sobre nosotros</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="texto-blanco nav-link" href="../contactanos.html">Contacto</a>
                         </li>
                     </ul>
 
                     <div class="nav-acciones d-flex align-items-center gap-2">
                         <span id="navSaludo" class="text-white small fw-semibold d-none"></span>
 
-                        <a id="btnLoginNav" href="../iniciar-sesion/iniciar-sesion.html" class="btn btn-terracota" aria-label="Iniciar sesión">
+                        <a id="btnLoginNav" href="../iniciar-sesion/iniciar-sesion.html" class="btn btn-terracota"
+                            aria-label="Iniciar sesión">
                             <i class="fa-solid fa-user"></i>
                             <span class="btn-login-texto">Iniciar sesión</span>
                         </a>
 
-                        <a id="btnRegistroNav" href="../registro/registro.html" class="btn btn-outline-light btn-sm">
+                        <a id="btnRegistroNav" href="../registro/registro.html" class="btn btn-terracota">
+                            <i class="fa-solid fa-user-plus"></i>
                             Registrarse
                         </a>
 
-                        <button id="btnLogoutNav" type="button" class="btn btn-outline-light btn-sm d-none">
+                        <button id="btnLogoutNav" type="button" class="btn btn-eliminar d-none">
+                            <i class="fa-solid fa-right-from-bracket"></i>
                             Cerrar sesión
                         </button>
 
-                        <a href="carrito.html" class="btn btn-terracota position-relative btn-carrito"
-                           aria-label="Carrito de compras, 0 productos">
-                           <i class="fa-solid fa-cart-shopping"></i>
-                           <span class="carrito-badge">0</span>
+                        <a href="carrito/carrito.html" class="btn btn-terracota position-relative btn-carrito"
+                            aria-label="Carrito de compras, 0 productos">
+                            <img src="../assets/imagenes/iconos/botellaVino.svg" alt="Carrito" class="icono-carrito">
+                            <span class="carrito-badge">0</span>
                         </a>
-                  </div>
+                    </div>
                 </div>
             </div>
         </nav>
@@ -90,7 +98,7 @@
                     <div class="d-flex justify-content-between align-items-center mb-4">
                         <h3 class="mb-0">Productos</h3>
 
-                        <button id="btn-vaciar-carrito" class="btn btn-sm btn-danger" hidden>
+                        <button class="btn-eliminar" id="btn-vaciar-carrito" class="btn btn-sm btn-danger" hidden>
                             Vaciar carrito
                         </button>
                     </div>
@@ -125,7 +133,7 @@
                         <span id="resumen-total">$0</span>
                     </h4>
 
-                    <button class="btn btn-terracota w-100 mt-3 py-2">
+                    <button type="button" id="btn-pagar" class="btn btn-terracota w-100 mt-3 py-2">
                         Pagar
                     </button>
 
@@ -135,7 +143,63 @@
         </div>
     </main>
 
-     <!-- FOOTER -->
+
+    <!-- Modal de confirmación de pedido -->
+    <div class="modal fade" id="modalConfirmarPedido" tabindex="-1" aria-labelledby="tituloModalPedido"
+        aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header border-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body text-center px-4 pb-4">
+
+                    <div class="mb-3">
+                        <i class="bi bi-bag-check fs-1 texto-terracota"></i>
+                    </div>
+
+                    <h4 id="tituloModalPedido" class="texto-vino">
+                        ¡Tu pedido está listo!
+                    </h4>
+
+                    <p class="texto-terracota">
+                        Estás a un paso de finalizar tu compra.
+                    </p>
+
+                    <div class="text-start p-3 rounded mb-3 texto-vino">
+                        <h6>Resumen de tu pedido</h6>
+
+                        <p class="mb-1">
+                            Productos:
+                            <span id="modal-cantidad-productos"></span>
+                        </p>
+
+                        <p class="fw-bold mb-0">
+                            Total:
+                            <span id="modal-total"></span>
+                        </p>
+                    </div>
+
+                    <div class="alert cristal text-start">
+                        <strong class="texto-oliva">Importante:</strong>
+                        <span class="texto-oliva">Hemos recibido tu solicitud de pedido.
+                        Los detalles del pago y la entrega serán
+                        coordinados posteriormente.</span>
+                    </div>
+
+                    <button type="button" class="btn btn-terracota w-100" id="btn-confirmar-pedido">
+                        Confirmar pedido
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
     <footer class="footer-boronvino cristal mt-4 py-3">
         <div class="container">
             <div class="row g-3 align-items-center text-center text-md-start">
@@ -151,11 +215,17 @@
                 <!-- Columna 2: Navegación -->
                 <div class="col-12 col-md-4 text-center">
                     <ul class="list-inline mb-0 small footer-menu">
-                        <li class="list-inline-item mx-2"><a href="index.html" class="footer-link">Inicio</a></li>
-                        <li class="list-inline-item mx-2"><a href="catalogo.html" class="footer-link">Catálogo</a></li>
-                        <li class="list-inline-item mx-2"><a href="sobre-nosotros.html" class="footer-link">Nosotros</a></li>
-                        <li class="list-inline-item mx-2"><a href="contactanos.html" class="footer-link">Contáctenos</a></li>
-                        <li class="list-inline-item mx-2"><a href="registro/registro.html" class="footer-link">Registro</a></li>
+                        <li class="list-inline-item mx-2"><a href="../index.html" class="footer-link">Inicio</a></li>
+                        <li class="list-inline-item mx-2"><a href="../catalogo.html" class="footer-link">Catálogo</a>
+                        </li>
+                        <li class="list-inline-item mx-2"><a href="../sobre-nosotros.html"
+                                class="footer-link">Nosotros</a>
+                        </li>
+                        <li class="list-inline-item mx-2"><a href="../contactanos.html"
+                                class="footer-link">Contáctenos</a>
+                        </li>
+                        <li class="list-inline-item mx-2"><a href="../registro/registro.html"
+                                class="footer-link">Registro</a></li>
                     </ul>
                 </div>
 
@@ -166,12 +236,16 @@
                     </p>
                     <div class="d-flex justify-content-center justify-content-md-end align-items-center gap-3">
                         <div class="footer-social">
-                            <a href="#" target="_blank" class="footer-link me-2" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                            <a href="#" target="_blank" class="footer-link me-2" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                            <a href="#" target="_blank" class="footer-link me-2" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-                            <a href="#" target="_blank" class="footer-link" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                            <a href="#" target="_blank" class="footer-link me-2" aria-label="Instagram"><i
+                                    class="fa-brands fa-instagram"></i></a>
+                            <a href="#" target="_blank" class="footer-link me-2" aria-label="Facebook"><i
+                                    class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" target="_blank" class="footer-link me-2" aria-label="TikTok"><i
+                                    class="fa-brands fa-tiktok"></i></a>
+                            <a href="#" target="_blank" class="footer-link" aria-label="WhatsApp"><i
+                                    class="fa-brands fa-whatsapp"></i></a>
                         </div>
-                        <a href="catalogo.html" class="btn btn-sm btn-terracota">Visitar Tienda</a>
+                        <a href="../catalogo.html" class="btn btn-sm btn-terracota">Visitar Tienda</a>
                     </div>
                 </div>
 
@@ -180,7 +254,8 @@
             <hr class="my-2 footer-divider">
 
             <div class="text-center">
-                <p class="m-0 small footer-copy">&copy; 2026 BoronVino · Valle del Cauca, Colombia · Todos los derechos reservados.</p>
+                <p class="m-0 small footer-copy">&copy; 2026 BoronVino · Valle del Cauca, Colombia · Todos los derechos
+                    reservados.</p>
             </div>
         </div>
     </footer>
@@ -189,7 +264,7 @@
     <script type="module" src="./js/carritoRender.js"></script>
     <script type="module" src="../js/carritoVistaLateral.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script type="module" src="../js/navbarSesion.js"></script>
+    <script type="module" src="../js/sesion.js"></script>
 
 </body>
 

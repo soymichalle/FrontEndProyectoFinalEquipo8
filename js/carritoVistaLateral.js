@@ -62,7 +62,7 @@ function crearOffcanvasCarrito() {
         <div class="offcanvas offcanvas-end text-white" tabindex="-1" id="offcanvasCarrito" aria-labelledby="tituloOffcanvasCarrito" style="background-color: #1a1114; width: 380px; z-index: 999999;">
             <div class="offcanvas-header border-bottom border-secondary">
                 <h5 class="offcanvas-title fw-bold" id="tituloOffcanvasCarrito">
-                    <i class="fa-solid fa-cart-shopping me-2"></i>Tu carrito
+                    <img src="../assets/imagenes/iconos/botellaVino.svg" alt="Carrito" class="icono-carrito">Tu carrito
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
             </div>
@@ -198,7 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // Sumar cantidad (+)
-        const btnSumar = event.target.closest(".btn-sumar-item");
+        const btnSumar = event.target.closest("#cuerpo-carrito-lateral .btn-sumar-item");
         if (btnSumar) {
             const id = btnSumar.dataset.id;
             const carrito = obtenerCarrito();
@@ -217,7 +217,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // Restar cantidad (-)
-        const btnRestar = event.target.closest(".btn-restar-item");
+        const btnRestar = event.target.closest("#cuerpo-carrito-lateral .btn-restar-item");
         if (btnRestar) {
             const id = btnRestar.dataset.id;
             const carrito = obtenerCarrito();
