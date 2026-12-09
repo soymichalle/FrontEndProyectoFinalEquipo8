@@ -139,3 +139,13 @@ btnIniciarSesion.addEventListener("click", function (e) {
     }, 1600);
 
 });
+
+function paginaSiguiente() {
+    const volver = new URLSearchParams(location.search).get('volver');
+    if (volver && /^[a-z-]+\.html$/.test(volver)) return volver;
+    const rol = usuarioActual().rol;
+    if (rol === 'ADMIN') return 'admin.html';
+    if (rol === 'TAQUILLA') return 'taquilla.html';
+    return 'index.html';
+}
+
