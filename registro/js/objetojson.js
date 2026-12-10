@@ -1,4 +1,4 @@
-// const botonRegistrar = document.getElementById("btn-registrar");
+// // const botonRegistrar = document.getElementById("btn-registrar");
 
 // botonRegistrar.addEventListener("click", function(evento) {
 //     evento.preventDefault();
@@ -17,5 +17,5 @@
 //         contraseña_confirmada: confirmarContraseña
 //     };
 
-//     console.log("Objeto JSON del usuario creado:", nuevoUsuario);
-// });
+// // //     console.log("Objeto JSON del usuario creado:", nuevoUsuario);
+// // // });
