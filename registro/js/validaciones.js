@@ -43,64 +43,70 @@ function setEstadoMensaje(texto, tipo = '') {
 
 // Funcion para validaciones del formulario
 function validateForm() {
-    const username = nombreInput.value.trim();
-    const emailForm = emailInput.value.trim().toLowerCase();
-    const telefonoForm = telefonoInput.value.trim();
+    const nombre = nombreInput.value.trim();
+    const correo = emailInput.value.trim().toLowerCase();
+    const telefono = telefonoInput.value.replace(/\D/g, "");
     const password = passwordInput.value;
-    const confirmPassword = confirmPasswordInput.value;
+    const confirmar = confirmPasswordInput.value;
 
     let isValid = true;
 
-    if (password === '' && confirmPassword === '') {
-        setEstadoMensaje('');
-    } else if (password.length < 8) {
-        setEstadoMensaje('La contraseña debe tener al menos 8 caracteres.', 'error');
-        isValid = false;
-    } else if (password !== confirmPassword) {
-        setEstadoMensaje('Las contraseñas no coinciden.', 'error');
-        isValid = false;
-    } else {
-        setEstadoMensaje('Las contraseñas coinciden.', 'success');
-    }
-
-    if (!username || !password || !confirmPassword || !emailForm || !telefonoForm) {
-        isValid = false;
-    } else if (password !== confirmar) {
-
-        setEstadoMensaje(
-            "Las contraseñas no coinciden.",
-            "error"
-        );
-
-        isValid = false;
-
-    } else {
-
-        setEstadoMensaje("Las contraseñas coinciden.", "success");
-
-    }
-
-    // * Validar campos obligatorios
+    // Validar campos obligatorios
     if (!nombre || !correo || !telefono || !password || !confirmar) {
         isValid = false;
     }
 
-    // * Validar correo
+    // Validar correo
     const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (correo && !emailValid.test(correo)) {
-        setEstadoMensaje("Ingresa un correo electrónico válido.", "error");
+        setEstadoMensaje(
+            "Ingresa un correo electrónico válido.",
+            "error"
+        );
         isValid = false;
     }
 
-    // * Validar teléfono de 10 dígitos
-    const soloNumeros = telefono.replace(/\D/g, "");
-
-    if (telefono && soloNumeros.length !== 10) {
-        setEstadoMensaje("El teléfono debe tener 10 dígitos.", "error");
+    // Validar teléfono colombiano
+    if (telefono && telefono.length !== 10) {
+        setEstadoMensaje(
+            "El teléfono debe tener 10 dígitos.",
+            "error"
+        );
         isValid = false;
     }
 
+    // Validar contraseña
+    if (password && password.length < 8) {
+        setEstadoMensaje(
+            "La contraseña debe tener al menos 8 caracteres.",
+            "error"
+        );
+        isValid = false;
+    } else if (
+        password &&
+        confirmar &&
+        password !== confirmar
+    ) {
+        setEstadoMensaje(
+            "Las contraseñas no coinciden.",
+            "error"
+        );
+        isValid = false;
+    } else if (
+        password &&
+        confirmar &&
+        password === confirmar
+    ) {
+        setEstadoMensaje(
+            "Las contraseñas coinciden.",
+            "success"
+        );
+    } else {
+        setEstadoMensaje("");
+    }
+
+    // Estado del botón
     submitBtn.classList.toggle("enabled", isValid);
     submitBtn.disabled = !isValid;
 
@@ -124,15 +130,6 @@ FORMULARIO.addEventListener('keydown', (event) => {
     }
 });
 
-// Función para recuperar los usuarios guardados en localStorage
-function obtenerUsuarios() {
-    try {
-        return JSON.parse(localStorage.getItem('usuarios')) || [];
-    } catch {
-        return [];
-    }
-}
-
 // * Evento para registrar usuario e iniciar sesión automáticamente
 FORMULARIO.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -143,12 +140,9 @@ FORMULARIO.addEventListener('submit', async (e) => {
     }
 
     const nombre = nombreInput.value.trim();
-    const email = emailInput.value.trim().toLowerCase();
-    const telefono = iti.getNumber() || telefonoInput.value.trim();
+    const correo = emailInput.value.trim().toLowerCase();
+    const telefono = telefonoInput.value.replace(/\D/g, "");
     const password = passwordInput.value;
-
-    const usuarios = obtenerUsuarios();
-    const existeCorreo = usuarios.some((usuario) => usuario.email === email);
 
     try {
 
@@ -156,9 +150,10 @@ FORMULARIO.addEventListener('submit', async (e) => {
         submitBtn.disabled = true;
         submitBtn.textContent = "Registrando...";
 
-        // * 1. Registrar usuario en PostgreSQL
+        // * Registrar usuario en PostgreSQL
         await pedir("/api/auth/registro", {
             metodo: "POST",
+            incluirToken: false,
             cuerpo: {
                 nombre: nombre,
                 correoElectronico: correo,
@@ -167,13 +162,14 @@ FORMULARIO.addEventListener('submit', async (e) => {
             }
         });
 
-        // * 2. Iniciar sesión automáticamente
+        // * Iniciar sesión automáticamente
         submitBtn.textContent = "Iniciando sesión...";
 
-    try {
+        try {
 
             const respuestaLogin = await pedir("/api/auth/login", {
                 metodo: "POST",
+                incluirToken: false,
                 cuerpo: {
                     correoElectronico: correo,
                     contrasena: password
@@ -187,15 +183,15 @@ FORMULARIO.addEventListener('submit', async (e) => {
                 );
             }
 
-            // * 3. Guardar JWT
+            // * Guardar JWT
             guardarToken(respuestaLogin.token);
 
-            // * 4. Confirmar registro e inicio de sesión
+            // * Confirmar registro e inicio de sesión
             notificarExito(
                 "¡Bienvenido a BoronVino! Tu cuenta está lista."
             );
 
-            // * 5. Redireccionar al inicio
+            // * Redireccionar al inicio
             setTimeout(() => {
                 window.location.href = "../index.html";
             }, 1200);
