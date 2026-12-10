@@ -1,40 +1,53 @@
-import { obtenerSesionActiva, cerrarSesion } from "./auth.js";
+import { usuarioActual, cerrarSesion } from "./sesion.js";
 
-export function actualizarNavbar() {
-  const sesion = obtenerSesionActiva();
-  const navSaludo = document.getElementById("navSaludo");
-  const btnLoginNav = document.getElementById("btnLoginNav");
-  const btnRegistroNav = document.getElementById("btnRegistroNav");
-  const btnLogoutNav = document.getElementById("btnLogoutNav");
+// * Elementos del navbar
+const navSaludo = document.querySelector("#navSaludo");
+const btnLoginNav = document.querySelector("#btnLoginNav");
+const btnRegistroNav = document.querySelector("#btnRegistroNav");
+const btnLogoutNav = document.querySelector("#btnLogoutNav");
 
-  if (sesion && sesion.nombre) {
+// * Consulta la sesión actual
+const usuario = usuarioActual();
+
+// * Verifica si existe una sesión activa
+if (usuario) {
+
+    // * Mostrar saludo
     if (navSaludo) {
-      navSaludo.textContent = `Hola, ${sesion.nombre}`;
-      navSaludo.classList.remove("d-none");
+        navSaludo.textContent = `¡Hola! 💚`;
+        navSaludo.classList.remove("d-none");
     }
-    if (btnLoginNav) btnLoginNav.classList.add("d-none");
-    if (btnRegistroNav) btnRegistroNav.classList.add("d-none");
-    if (btnLogoutNav) btnLogoutNav.classList.remove("d-none");
-  } else {
-    if (navSaludo) {
-      navSaludo.textContent = "";
-      navSaludo.classList.add("d-none");
+
+    // * Ocultar botones de visitante
+    btnLoginNav?.classList.add("d-none");
+    btnRegistroNav?.classList.add("d-none");
+
+    // * Mostrar botón de cerrar sesión
+    if (btnLogoutNav) {
+        btnLogoutNav.classList.remove(
+            "d-none",
+            "btn-outline-light"
+        );
+
+        btnLogoutNav.classList.add("btn-eliminar", "btn-sm");
     }
-    if (btnLoginNav) btnLoginNav.classList.remove("d-none");
-    if (btnRegistroNav) btnRegistroNav.classList.remove("d-none");
-    if (btnLogoutNav) btnLogoutNav.classList.add("d-none");
-  }
+
+} else {
+
+    // * Estado de visitante
+    navSaludo?.classList.add("d-none");
+    btnLogoutNav?.classList.add("d-none");
+
+    btnLoginNav?.classList.remove("d-none");
+    btnRegistroNav?.classList.remove("d-none");
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  actualizarNavbar();
+// * Evento para cerrar sesión
+btnLogoutNav?.addEventListener("click", () => {
 
-  const btnLogoutNav = document.getElementById("btnLogoutNav");
-  if (btnLogoutNav) {
-    btnLogoutNav.addEventListener("click", (e) => {
-      e.preventDefault();
-      cerrarSesion();
-      actualizarNavbar();
-    });
-  }
+    cerrarSesion();
+
+    // * Actualizar el navbar
+    window.location.reload();
+
 });

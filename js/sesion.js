@@ -1,48 +1,76 @@
-// * Se definen variables del navbar
-const navSaludo = document.querySelector("#navSaludo");
-const btnLoginNav = document.querySelector("#btnLoginNav");
-const btnRegistroNav = document.querySelector("#btnRegistroNav");
-const btnLogoutNav = document.querySelector("#btnLogoutNav");
+const CLAVE = 'boronvino.token';
 
-// * Se consulta la sesión almacenada
-const datosSesion = localStorage.getItem("usuarioSesion");
+// * Funciones de sesion.js Boleteria
 
-// * Se verifica si existe una sesión activa
-if (datosSesion) {
+// * Funcion para guardar el token JWT
+export function guardarToken(token) {
 
-    try {
-        const usuario = JSON.parse(datosSesion);
-
-        if (usuario && usuario.nombre) {
-
-            // * Se muestra el saludo
-            navSaludo.textContent = `¡Hola, ${usuario.nombre}! 💚`;
-            navSaludo.classList.remove("d-none");
-
-            // * Se ocultan los botones de visitante
-            btnLoginNav.classList.add("d-none");
-            btnRegistroNav.classList.add("d-none");
-
-            // * Se muestra el botón de cerrar sesión
-            btnLogoutNav.classList.remove("d-none");
-            btnLogoutNav.classList.remove("btn-outline-light");
-            btnLogoutNav.classList.add("btn-eliminar", "btn-sm");
-
-        }
-
-    } catch (error) {
-        console.error("Error al recuperar la sesión:", error);
-        localStorage.removeItem("usuarioSesion");
+    if (typeof token !== "string" || token.split(".").length !== 3) {
+        throw new Error("El token recibido no tiene un formato válido.");
     }
+
+    sessionStorage.setItem(CLAVE, token);
 }
 
-// * Evento para cerrar sesión
-btnLogoutNav.addEventListener("click", () => {
+// * Funcion para recuperar y validar token
+export function leerToken() {
+    const token = sessionStorage.getItem(CLAVE);
+    if (!token) return null;
+    const datos = leerDatos(token);
+    if (
+        !datos ||
+        typeof datos.sub !== "string" ||
+        !datos.sub.trim() ||
+        !["CLIENTE", "ADMIN"].includes(datos.permisos) ||
+        typeof datos.exp !== "number" ||
+        datos.exp * 1000 <= Date.now()
+    ) {
+        cerrarSesion();
+        return null;
+    }
 
-    // * Se elimina la información de la sesión
-    localStorage.removeItem("usuarioSesion");
+    return token;
+}
 
-    // * Se actualiza el navbar
-    window.location.reload();
+// * Funcion para obtener los datos del usuario actual desde el JWT
+export function usuarioActual() {
+    const token = leerToken();
+    if (!token) return null;
+    const datos = leerDatos(token);
+    return { correo: datos.sub, permisos: datos.permisos };
+}
 
-});
+// * Funcion para cerrar sesion eliminando token
+export function cerrarSesion() {
+    sessionStorage.removeItem(CLAVE);
+}
+
+// * Funcion para decodificar payload del JWT
+function leerDatos(token) {
+    try {
+        const partes = token.split(".");
+        if (partes.length !== 3) return null;
+        const base64 = partes[1]
+            .replace(/-/g, "+")
+            .replace(/_/g, "/");
+
+        const base64Completo = base64.padEnd(
+            Math.ceil(base64.length / 4) * 4,
+            "="
+        );
+
+        const bytes = Uint8Array.from(
+            atob(base64Completo),
+            letra => letra.charCodeAt(0)
+        );
+
+        const texto = new TextDecoder().decode(bytes);
+
+        return JSON.parse(texto);
+
+    } catch {
+        console.error("Error al interpretar JWT:", error);
+
+        return null;
+    }
+}
