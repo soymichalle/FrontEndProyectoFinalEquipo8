@@ -1,5 +1,5 @@
 // Se importan los métodos necesarios
-import { notificarExito, notificarError } from "./alertas.js";
+import { notificarError } from "./alertas.js";
 import { agregarProducto } from "../carrito/js/carrito.js";
 import { renderizarCarritoLateral, abrirCarritoLateral } from "./carritoVistaLateral.js";
 import { VINOS_BASE } from "./vinos-base.js";

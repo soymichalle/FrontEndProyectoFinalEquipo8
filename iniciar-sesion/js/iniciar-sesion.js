@@ -1,7 +1,7 @@
-
 // * Se importan las librerias requeridas
 import { notificarError, notificarExito, solicitarCorreoRecuperacion, solicitarNuevaContrasena } from "../../js/alertas.js";
-import { buscarUsuarioPorEmail, actualizarContrasenaUsuario } from "./objetojson.js";
+import { pedir } from "../../js/api.js";
+import { guardarToken, usuarioActual } from "../../js/sesion.js";
 
 // * Se definen variables
 const email = document.querySelector("#login-email");
@@ -12,14 +12,6 @@ const enlaceRecuperar = document.querySelector("#enlace-recuperar-contrasena");
 
 const btnOjo = document.getElementById('boton-ojo');
 const icono = btnOjo.querySelector('i');
-
-// * Se recupera el correo guardado
-const correoGuardado = localStorage.getItem("correoRecordado");
-
-if (correoGuardado) {
-    email.value = correoGuardado;
-    recordar.checked = true;
-}
 
 // * Evento para mostrar u ocultar contraseña
 btnOjo.addEventListener('click', () => {
@@ -40,53 +32,65 @@ enlaceRecuperar.addEventListener("click", async (e) => {
 
     e.preventDefault();
 
-    // * Se solicita el correo
-    const resultadoCorreo = await solicitarCorreoRecuperacion();
+    try {
 
-    if (!resultadoCorreo.isConfirmed) return;
+        // * Se solicita correo electrónico
+        const resultadoCorreo = await solicitarCorreoRecuperacion();
 
-    const correo = resultadoCorreo.value.trim();
+        if (!resultadoCorreo.isConfirmed) return;
 
-    // * Se verifica que el usuario exista
-    const usuario = buscarUsuarioPorEmail(correo);
+        const correo = resultadoCorreo.value.trim().toLowerCase();
 
-    if (!usuario) {
-        notificarError("No encontramos una cuenta con ese correo.");
-        return;
-    }
+        // * Se valida correo
+        const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    // * Se solicita la nueva contraseña
-    const resultadoContrasena = await solicitarNuevaContrasena();
+        if (!regexEmail.test(correo)) {
+            notificarError("El correo electrónico no tiene un formato válido.");
+            return;
+        }
 
-    if (!resultadoContrasena.isConfirmed) return;
+        // * C solicita nueva contraseña
+        const resultadoContrasena = await solicitarNuevaContrasena();
 
-    // * Se actualiza la contraseña
-    const actualizado = actualizarContrasenaUsuario(
-        correo,
-        resultadoContrasena.value
-    );
+        if (!resultadoContrasena.isConfirmed) return;
 
-    if (actualizado) {
+        // * Se actualiza contraseña en PostgreSQL mediante el backend
+        await pedir("/api/auth/cambiar-contrasena", {
+            metodo: "PUT",
+            cuerpo: {
+                correoElectronico: correo,
+                nuevaContrasena: resultadoContrasena.value
+            }
+        });
 
         notificarExito("¡Contraseña actualizada correctamente!");
 
         email.value = correo;
         contrasena.value = "";
 
-    } else {
+    } catch (error) {
 
-        notificarError("No se pudo actualizar la contraseña.");
+        console.error("Error al actualizar contraseña:", error);
+
+        notificarError(
+            error.message || "No se pudo actualizar la contraseña."
+        );
 
     }
+
 });
 
-// * Se define evento
-btnIniciarSesion.addEventListener("click", function (e) {
+// * Evento para iniciar sesion
+btnIniciarSesion.addEventListener("click", async (e) => {
 
     e.preventDefault();
 
+    // * Obtener y normalizar los datos
+    const correo = email.value.trim().toLowerCase();
+    const clave = contrasena.value;
+
     // * Se validan campos vacíos
-    if (email.value.trim() === "" || contrasena.value.trim() === "") {
+    if (correo === "" || clave.trim() === "") {
         notificarError("Oh-uh! No has digitado todos los campos. Por favor, valida.");
         return;
     }
@@ -99,22 +103,45 @@ btnIniciarSesion.addEventListener("click", function (e) {
         return;
     }
 
-    // * Se consulta el usuario registrado por su correo
-    const usuarioEncontrado = buscarUsuarioPorEmail(email.value);
+    try {
 
-    // * Se verifica que el usuario exista
-    if (!usuarioEncontrado) {
-        notificarError("No encontramos una cuenta asociada a este correo.");
-        return;
-    }
+        // * Evitar múltiples solicitudes
+        btnIniciarSesion.disabled = true;
 
-    // * Se obtiene la contraseña del usuario
-    const claveUsuario = usuarioEncontrado.contraseña ?? usuarioEncontrado.password;
+        // * Consumir endpoint de autenticación
+        const respuesta = await pedir("/api/auth/login", {
+            metodo: "POST",
+            cuerpo: {
+                correoElectronico: correo,
+                contrasena: clave
+            }
+        });
 
-    // * Se validan las credenciales
-    if (contrasena.value !== claveUsuario) {
-        notificarError("La contraseña ingresada es incorrecta.");
-        return;
+        // * Validar respuesta del backend
+        if (!respuesta?.token) {
+            throw new Error("El servidor no devolvió un token válido.");
+        }
+
+        // * Guardar únicamente el JWT
+        guardarToken(respuesta.token);
+
+        // * Confirmar autenticación
+        notificarExito("¡Inicio de sesión exitoso!");
+
+        // * Redireccionar según permisos
+        setTimeout(() => {
+            window.location.href = paginaSiguiente();
+        }, 1200);
+
+    } catch (error) {
+        
+        console.error("Error al iniciar sesión:", error);
+        notificarError(error.message || "No fue posible iniciar sesión.");
+
+    } finally {
+
+        btnIniciarSesion.disabled = false;
+
     }
 
     // * Se guarda o elimina el correo según la preferencia
@@ -124,28 +151,14 @@ btnIniciarSesion.addEventListener("click", function (e) {
         localStorage.removeItem("correoRecordado");
     }
 
-    // * Se guarda la información del usuario autenticado
-    const sesionUsuario = {
-        nombre: usuarioEncontrado.nombre,
-        email: usuarioEncontrado.email
-    };
-
-    localStorage.setItem("usuarioSesion", JSON.stringify(sesionUsuario));
-
     notificarExito("¡Inicio de sesión exitoso!");
-
-    setTimeout(() => {
-        window.location.href = "../index.html";
-    }, 1600);
 
 });
 
 function paginaSiguiente() {
     const volver = new URLSearchParams(location.search).get('volver');
     if (volver && /^[a-z-]+\.html$/.test(volver)) return volver;
-    const rol = usuarioActual().rol;
-    if (rol === 'ADMIN') return 'admin.html';
-    if (rol === 'TAQUILLA') return 'taquilla.html';
-    return 'index.html';
+    const permisos = usuarioActual().permisos;
+    if (permisos === 'ADMIN') return '../admin/index.html';
+    return '../index.html';
 }
-
