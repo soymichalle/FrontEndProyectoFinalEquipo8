@@ -3,9 +3,9 @@ Repositorio del FrontEnd para el Proyecto Final del Equipo 8
 
 # Desplegado en:
 
-[Demo - Inicio](https://soymichalle.github.io/FrontEndProyectoFinalEquipo8/index.html)
+[Demo - Inicio](https://boronvino.netlify.app/)
 
-[Demo - Admin](https://soymichalle.github.io/FrontEndProyectoFinalEquipo8/admin/index.html)
+[Demo - Admin](https://boronvino.netlify.app/admin/index.html)
 
 ## Integrantes:
 * Kevin Duvan Garzon Florez
