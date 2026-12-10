@@ -1,7 +1,8 @@
-// Importamos alertas.js
-import { notificarExito, notificarError} from "../../js/alertas.js";
+import { notificarExito, notificarError } from "../../js/alertas.js";
+import { pedir } from "../../js/api.js";
+import { guardarToken } from "../../js/sesion.js";
 
-// Hacemos llamada del ID del form de registro
+// * Hacemos llamada del ID del form de registro
 const FORMULARIO = document.getElementById('formulario-registro');
 const nombreInput = document.getElementById('registro-nombre');
 const emailInput = document.getElementById('registro-email');
@@ -23,6 +24,7 @@ const iti = window.intlTelInput(telefonoInput, {
     )
 });
 
+// * Funcion para mostrar u ocultar contraseña
 botonOjo.addEventListener('click', () => {
     const estaOculta = passwordInput.type === 'password';
     passwordInput.type = estaOculta ? 'text' : 'password';
@@ -32,6 +34,7 @@ botonOjo.addEventListener('click', () => {
     iconoOjo.classList.toggle('fa-eye-slash', !estaOculta);
 });
 
+// * Mensaje de validacion
 function setEstadoMensaje(texto, tipo = '') {
     mensajeEstado.textContent = texto;
     mensajeEstado.classList.remove('error', 'success');
@@ -40,47 +43,77 @@ function setEstadoMensaje(texto, tipo = '') {
 
 // Funcion para validaciones del formulario
 function validateForm() {
-    const username = nombreInput.value.trim();
-    const emailForm = emailInput.value.trim().toLowerCase();
-    const telefonoForm = telefonoInput.value.trim();
+    const nombre = nombreInput.value.trim();
+    const correo = emailInput.value.trim().toLowerCase();
+    const telefono = telefonoInput.value.replace(/\D/g, "");
     const password = passwordInput.value;
-    const confirmPassword = confirmPasswordInput.value;
+    const confirmar = confirmPasswordInput.value;
 
     let isValid = true;
 
-    if (password === '' && confirmPassword === '') {
-        setEstadoMensaje('');
-    } else if (password.length < 8) {
-        setEstadoMensaje('La contraseña debe tener al menos 8 caracteres.', 'error');
-        isValid = false;
-    } else if (password !== confirmPassword) {
-        setEstadoMensaje('Las contraseñas no coinciden.', 'error');
-        isValid = false;
-    } else {
-        setEstadoMensaje('Las contraseñas coinciden.', 'success');
-    }
-
-    if (!username || !password || !confirmPassword || !emailForm || !telefonoForm) {
+    // Validar campos obligatorios
+    if (!nombre || !correo || !telefono || !password || !confirmar) {
         isValid = false;
     }
 
+    // Validar correo
     const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (emailForm !== '' && !emailValid.test(emailForm)) {
-        setEstadoMensaje('Ingresa un correo electrónico válido.', 'error');
+
+    if (correo && !emailValid.test(correo)) {
+        setEstadoMensaje(
+            "Ingresa un correo electrónico válido.",
+            "error"
+        );
         isValid = false;
     }
 
-    const soloNumeros = telefonoForm.replace(/\D/g, '');
-    if (telefonoForm !== '' && soloNumeros.length !== 10) {
-        setEstadoMensaje('El teléfono debe tener 10 dígitos.', 'error');
+    // Validar teléfono colombiano
+    if (telefono && telefono.length !== 10) {
+        setEstadoMensaje(
+            "El teléfono debe tener 10 dígitos.",
+            "error"
+        );
         isValid = false;
     }
 
-    submitBtn.classList.toggle('enabled', isValid);
+    // Validar contraseña
+    if (password && password.length < 8) {
+        setEstadoMensaje(
+            "La contraseña debe tener al menos 8 caracteres.",
+            "error"
+        );
+        isValid = false;
+    } else if (
+        password &&
+        confirmar &&
+        password !== confirmar
+    ) {
+        setEstadoMensaje(
+            "Las contraseñas no coinciden.",
+            "error"
+        );
+        isValid = false;
+    } else if (
+        password &&
+        confirmar &&
+        password === confirmar
+    ) {
+        setEstadoMensaje(
+            "Las contraseñas coinciden.",
+            "success"
+        );
+    } else {
+        setEstadoMensaje("");
+    }
+
+    // Estado del botón
+    submitBtn.classList.toggle("enabled", isValid);
     submitBtn.disabled = !isValid;
+
     return isValid;
 }
 
+// * Validación en tiempo real
 FORMULARIO.addEventListener('input', validateForm);
 
 // Evita que el formulario se envíe por defecto | al hacer "enter" se trasladaría al siguiente campo vacío
@@ -97,15 +130,7 @@ FORMULARIO.addEventListener('keydown', (event) => {
     }
 });
 
-// Función para recuperar los usuarios guardados en localStorage
-function obtenerUsuarios() {
-    try {
-        return JSON.parse(localStorage.getItem('usuarios')) || [];
-    } catch {
-        return [];
-    }
-}
-
+// * Evento para registrar usuario e iniciar sesión automáticamente
 FORMULARIO.addEventListener('submit', async (e) => {
     e.preventDefault();
 
@@ -115,46 +140,84 @@ FORMULARIO.addEventListener('submit', async (e) => {
     }
 
     const nombre = nombreInput.value.trim();
-    const email = emailInput.value.trim().toLowerCase();
-    const telefono = iti.getNumber() || telefonoInput.value.trim();
+    const correo = emailInput.value.trim().toLowerCase();
+    const telefono = telefonoInput.value.replace(/\D/g, "");
     const password = passwordInput.value;
 
-    const usuarios = obtenerUsuarios();
-    const existeCorreo = usuarios.some((usuario) => usuario.email === email);
+    try {
 
-    if (existeCorreo) {
-        setEstadoMensaje('Este correo electrónico ya está registrado.', 'error');
-        notificarError('Este correo ya está registrado.');
-        return;
+        // * Evitar múltiples registros
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Registrando...";
+
+        // * Registrar usuario en PostgreSQL
+        await pedir("/api/auth/registro", {
+            metodo: "POST",
+            incluirToken: false,
+            cuerpo: {
+                nombre: nombre,
+                correoElectronico: correo,
+                numeroTelefono: telefono,
+                contrasena: password
+            }
+        });
+
+        // * Iniciar sesión automáticamente
+        submitBtn.textContent = "Iniciando sesión...";
+
+        try {
+
+            const respuestaLogin = await pedir("/api/auth/login", {
+                metodo: "POST",
+                incluirToken: false,
+                cuerpo: {
+                    correoElectronico: correo,
+                    contrasena: password
+                }
+            });
+
+            // * Validar token recibido
+            if (!respuestaLogin?.token) {
+                throw new Error(
+                    "No se recibió el token de autenticación."
+                );
+            }
+
+            // * Guardar JWT
+            guardarToken(respuestaLogin.token);
+
+            // * Confirmar registro e inicio de sesión
+            notificarExito(
+                "¡Bienvenido a BoronVino! Tu cuenta está lista."
+            );
+
+            // * Redireccionar al inicio
+            setTimeout(() => {
+                window.location.href = "../index.html";
+            }, 1200);
+
+        } catch (errorLogin) {
+
+            console.error("Registro exitoso, pero falló el inicio de sesión:", errorLogin);
+
+            notificarError("Tu cuenta fue creada, pero no pudimos iniciar sesión. Ingresa con tus credenciales.");
+
+            // * Redireccionar al login
+            setTimeout(() => {
+                window.location.href = "../iniciar-sesion/index.html";
+            }, 2000);
+
+        }
+    } catch (error) {
+
+        console.error("Error en el registro:", error);
+
+        notificarError(
+            error.message || "No fue posible completar el registro."
+        );
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Registrarse";
+
     }
-
-    const nuevoUsuario = {
-        nombre,
-        email,
-        telefono,
-        password
-    };
-
-    usuarios.push(nuevoUsuario);
-    localStorage.setItem('usuarios', JSON.stringify(usuarios));
-
-    // Limpiar todos los campos, teléfono y estado visual
-    FORMULARIO.reset();
-    telefonoInput.value = '';
-    if (typeof iti.setNumber === 'function') {
-        iti.setNumber('');
-    }
-    setEstadoMensaje('');
-
-    // Dejar la contraseña oculta y el ícono en su estado inicial
-    passwordInput.type = 'password';
-    confirmPasswordInput.type = 'password';
-    iconoOjo.classList.add('fa-eye');
-    iconoOjo.classList.remove('fa-eye-slash');
-
-    // Volver a bloquear el botón hasta un nuevo registro válido
-    submitBtn.classList.remove('enabled');
-    submitBtn.disabled = true;
-
-    notificarExito('¡Usuario registrado con éxito!');
 });

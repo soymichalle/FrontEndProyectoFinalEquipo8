@@ -24,7 +24,7 @@
 <body>
 
     <!-- HEADER FLOTANTE -->
-    <header class=" header-flotante-container p-5">
+    <header class="header-flotante-container p-5">
         <nav class="navbar cristal navbar-expand-lg navbar-dark">
             <div class="container">
                 <!-- Logo-->
@@ -57,10 +57,8 @@
 
                     <div class="nav-acciones d-flex align-items-center gap-2">
 
-                        <a class="btn btn-terracota" aria-label="Iniciar sesión">
-                            <i class="fa-solid fa-user"></i>
-                            <span class="btn-login-texto">Hola Papitas</span>
-                        </a>
+
+                        <span class="btn-login-texto">¡Hola, Admin! 💚</span>
 
 
                     </div>
@@ -73,8 +71,8 @@
     <main class="main">
 
         <div class="text-center mt-5">
-            <h1 class="title texto-crema ">Gestor de Productos</h1>
-            <span class="subtitle texto-crema">Vista Administrador</span>
+            <h1 class="title  tituloadmin">Gestor de Productos</h1>
+            <span class="subtitle subtituloadmin">Vista Administrador</span>
         </div>
 
         <div class="container-fluid px-4 mt-5">
@@ -118,7 +116,7 @@
                                 <!-- Input para categorias -->
                                 <div class="input-group mb-3">
                                     <label class="input-group-text" for="categoria-producto">Categoría</label>
-                                    <select id="categoria-producto" class="form-select form-select-lg" required>
+                                    <select id="categoria-producto" class="form-select" required>
                                         <option value="">Seleccione una categoría</option>
                                         <option value="Tradicionales">Tradicionales</option>
                                         <option value="Tintos">Tintos</option>
@@ -238,9 +236,12 @@
                     <ul class="list-inline mb-0 small footer-menu">
                         <li class="list-inline-item mx-2"><a href="index.html" class="footer-link">Inicio</a></li>
                         <li class="list-inline-item mx-2"><a href="catalogo.html" class="footer-link">Catálogo</a></li>
-                        <li class="list-inline-item mx-2"><a href="sobre-nosotros.html" class="footer-link">Nosotros</a></li>
-                        <li class="list-inline-item mx-2"><a href="contactanos.html" class="footer-link">Contáctenos</a></li>
-                        <li class="list-inline-item mx-2"><a href="registro/registro.html" class="footer-link">Registro</a></li>
+                        <li class="list-inline-item mx-2"><a href="sobre-nosotros.html" class="footer-link">Nosotros</a>
+                        </li>
+                        <li class="list-inline-item mx-2"><a href="contactanos.html" class="footer-link">Contáctenos</a>
+                        </li>
+                        <li class="list-inline-item mx-2"><a href="registro/registro.html"
+                                class="footer-link">Registro</a></li>
                     </ul>
                 </div>
 
@@ -251,10 +252,14 @@
                     </p>
                     <div class="d-flex justify-content-center justify-content-md-end align-items-center gap-3">
                         <div class="footer-social">
-                            <a href="#" target="_blank" class="footer-link me-2" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                            <a href="#" target="_blank" class="footer-link me-2" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                            <a href="#" target="_blank" class="footer-link me-2" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-                            <a href="#" target="_blank" class="footer-link" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                            <a href="#" target="_blank" class="footer-link me-2" aria-label="Instagram"><i
+                                    class="fa-brands fa-instagram"></i></a>
+                            <a href="#" target="_blank" class="footer-link me-2" aria-label="Facebook"><i
+                                    class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" target="_blank" class="footer-link me-2" aria-label="TikTok"><i
+                                    class="fa-brands fa-tiktok"></i></a>
+                            <a href="#" target="_blank" class="footer-link" aria-label="WhatsApp"><i
+                                    class="fa-brands fa-whatsapp"></i></a>
                         </div>
                         <a href="catalogo.html" class="btn btn-sm btn-terracota">Visitar Tienda</a>
                     </div>
@@ -265,12 +270,13 @@
             <hr class="my-2 footer-divider">
 
             <div class="text-center">
-                <p class="m-0 small footer-copy">&copy; 2026 BoronVino · Valle del Cauca, Colombia · Todos los derechos reservados.</p>
+                <p class="m-0 small footer-copy">&copy; 2026 BoronVino · Valle del Cauca, Colombia · Todos los derechos
+                    reservados.</p>
             </div>
         </div>
     </footer>
 
-    
+
     <!-- Confirmar eliminacion -->
     <div class="modal fade" id="modalEliminar" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
@@ -292,7 +298,10 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module"> import { protegerRuta } from "../js/protegerRuta.js"; protegerRuta({ rolesPermitidos: ["ADMIN"], rutaLogin: "../iniciar-sesion/iniciar-sesion.html", rutaNoAutorizado: "../index.html"}) ;</script>
+    <script type="module" src="../js/navbarSesion.js"></script>
     <script type="module" src="js/app.js"></script>
+
 
 </body>
 
