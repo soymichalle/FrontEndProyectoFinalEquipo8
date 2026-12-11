@@ -78,6 +78,8 @@ const ubicacionDestacado = document.getElementById("ubicacionDestacado");
 const textoDestacado = document.getElementById("textoDestacado");
 
 let temporizador;
+let intervaloAuto;
+let indiceActual = 0;
 
 // * Función de mostrar listado
 function mostrarProductores() {
@@ -133,6 +135,34 @@ function mostrarDestacado(productor) {
     }, 350);
 }
 
+// * Selecciona un productor por índice y actualiza lista + tarjeta
+function seleccionarProductorPorIndice(indice) {
+
+    const productorSeleccionado = productores[indice];
+    if (!productorSeleccionado) return;
+
+    indiceActual = indice;
+
+    const elementos = listaProductores.querySelectorAll(".productor-item");
+
+    elementos.forEach((item, i) => {
+        const esActivo = i === indice;
+        item.classList.toggle("activo", esActivo);
+        item.setAttribute("aria-pressed", String(esActivo));
+    });
+
+    mostrarDestacado(productorSeleccionado);
+}
+
+// * Inicia o reinicia el cambio automático cada 5 segundos
+function iniciarAutoRotacion() {
+    clearInterval(intervaloAuto);
+    intervaloAuto = setInterval(() => {
+        const siguienteIndice = (indiceActual + 1) % productores.length;
+        seleccionarProductorPorIndice(siguienteIndice);
+    }, 5000);
+}
+
 // * Se activa al seleccionar un productor de la lista
 listaProductores.addEventListener("click", (event) => {
 
@@ -140,45 +170,20 @@ listaProductores.addEventListener("click", (event) => {
 
     if (!elemento) return;
 
-    // * Obtener ID
     const id = Number(elemento.dataset.id);
+    const indiceEncontrado = productores.findIndex(productor => productor.id === id);
 
-    // * Buscar productor
-    const productorSeleccionado = productores.find(
-        productor => productor.id === id
-    );
+    if (indiceEncontrado === -1) return;
 
-    if (!productorSeleccionado) return;
-    
-    // * Actualizar selección visual
-    const elementos = listaProductores.querySelectorAll(".productor-item");
-
-    elementos.forEach(item => {
-
-        item.classList.remove("activo");
-        item.setAttribute("aria-pressed", "false");
-
-    });
-
-    elemento.classList.add("activo");
-    elemento.setAttribute("aria-pressed", "true");
-
-    // * Actualizar
-    mostrarDestacado(productorSeleccionado);
+    seleccionarProductorPorIndice(indiceEncontrado);
+    iniciarAutoRotacion();
 
 });
 
 mostrarProductores();
 
-// * Mostrar primer productor al cargar
-mostrarDestacado(productores[0]);
+// * Mostrar y marcar primer productor al cargar
+seleccionarProductorPorIndice(0);
 
-// * Marcar primer productor como seleccionado
-const primerProductor = listaProductores.querySelector(".productor-item");
-
-if (primerProductor) {
-
-    primerProductor.classList.add("activo");
-    primerProductor.setAttribute("aria-pressed", "true");
-
-}
+// * Activar rotación automática
+iniciarAutoRotacion();
