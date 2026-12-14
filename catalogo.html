@@ -24,6 +24,10 @@
 
     <!-- Estilos propios -->
     <link href="assets/styles.css" rel="stylesheet">
+
+    <!--favicon-->
+    <link rel="icon" type="image/svg+xml" href="./assets/imagenes/logos/logoicono.svg">
+    <link rel="apple-touch-icon" href="./assets/imagenes/logos/logoicono.svg">
 </head>
 
 <body>
@@ -46,27 +50,45 @@
 
                     <ul class="navbar-nav mx-auto nav-links-bv">
                         <li class="nav-item">
-                            <a class="nav-link" href="index.html">Inicio</a>
+                            <a class="texto-blanco nav-link" href="index.html">Inicio</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="sobre-nosotros.html">Sobre nosotros</a>
+                            <a class="texto-blanco nav-link" href="catalogo.html">Catálogo</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="texto-blanco nav-link" href="sobre-nosotros.html">Sobre nosotros</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="contactanos.html">Contacto</a>
+                            <a class="texto-blanco nav-link" href="contactanos.html">Contacto</a>
                         </li>
                     </ul>
 
                     <div class="nav-acciones d-flex align-items-center gap-2">
-                        <a href="login.html" class="btn-login" aria-label="Iniciar sesión">
+                        <span id="navSaludo" class="text-white small fw-semibold d-none"></span>
+
+                        <a id="btnLoginNav" href="iniciar-sesion/iniciar-sesion.html" class="btn btn-terracota"
+                            aria-label="Iniciar sesión">
                             <i class="fa-solid fa-user"></i>
-                            <span class="btn-login-texto">Login</span>
+                            <span class="btn-login-texto">Iniciar sesión</span>
                         </a>
-                        <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras, 0 productos">
-                            <i class="fa-solid fa-cart-shopping"></i>
+
+                        <a id="btnRegistroNav" href="registro/registro.html" class="btn btn-terracota">
+                            <i class="fa-solid fa-user-plus"></i>
+                            Registrarse
+                        </a>
+                                                
+                        <button id="btnLogoutNav" type="button" class="btn btn-eliminar d-none">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Cerrar sesión
+                        </button>
+
+                        <a href="carrito/carrito.html" class="btn btn-terracota position-relative btn-carrito"
+                            aria-label="Carrito de compras, 0 productos">
+                            <img src="assets/imagenes/iconos/botellaVino.svg" alt="Carrito" class="icono-carrito">
                             <span class="carrito-badge">0</span>
                         </a>
                     </div>
-
                 </div>
             </div>
         </nav>
@@ -96,10 +118,75 @@
 
                     <!-- FILTROS -->
                     <aside class="col-12 col-lg-3">
-                        <div class="filtros-catalogo p-3 rounded-4">
-                            <!-- Filtros de categoría -->
-                            <!-- Filtro de precio -->
-                            <!-- Filtros de proveedor/empresa y eso -->
+                        <div class="cristal p-3 rounded-4">
+
+                            <!-- ENCABEZADO -->
+                            <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+                                <h5 class="fw-bold mb-0 texto-crema">
+                                    <i class="bi bi-filter-left me-2"></i>Filtros
+                                </h5>
+                                <button type="button" id="btn-limpiar-filtros"
+                                    class="btn btn-link text-decoration-underline texto-blanco p-0">
+                                    Limpiar todo
+                                </button>
+                            </div>
+
+                            <!-- CATEGORÍA -->
+                            <div class="mb-3 border-bottom pb-3">
+                                <h6 class="fw-bold mb-2">Categoría</h6>
+
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="tradicionales" name="categoria">
+                                    <label class="form-check-label" for="tradicionales">Tradicionales</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="tintos" name="categoria">
+                                    <label class="form-check-label" for="tintos">Tintos</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="blancos" name="categoria">
+                                    <label class="form-check-label" for="blancos">Blancos</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="rosados" name="categoria">
+                                    <label class="form-check-label" for="rosados">Rosados</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="espumosos" name="categoria">
+                                    <label class="form-check-label" for="espumosos">Espumosos</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="otros" name="categoria">
+                                    <label class="form-check-label" for="otros">Otros</label>
+                                </div>
+                            </div>
+
+                            <!-- PRECIO -->
+                            <div class="mb-3 border-bottom pb-3">
+                                <h6 class="fw-bold mb-3">Precio</h6>
+
+                                <input type="range" class="form-range" id="filtro-precio" min="10000" max="150000"
+                                    step="5000" value="150000">
+
+                                <div class="d-flex justify-content-between fw-semibold">
+                                    <span>$ 10.000</span>
+                                    <span id="precio-seleccionado">$ 150.000</span>
+                                </div>
+                            </div>
+
+                            <!-- BODEGAS -->
+                            <div class="mb-2">
+                                <h6 class="fw-bold mb-2">Bodega</h6>
+                                <div id="contenedor-proveedores">
+                                    <!-- Los proveedores se generan del js -->
+                                </div>
+                            </div>
+
                         </div>
                     </aside>
 
@@ -111,7 +198,8 @@
 
                             <!-- Caja para buscar -->
                             <div class="col-12 col-md-6">
-                                <input type="search" id="input-buscar-catalogo" class="form-control" placeholder="Buscar un vino...">
+                                <input type="search" id="input-buscar-catalogo" class="form-control"
+                                    placeholder="Buscar un vino...">
                             </div>
 
                             <!-- Botón de búsqueda con icono -->
@@ -122,7 +210,7 @@
 
                             </div>
 
-                          <!-- Selector de ordenamiento -->
+                            <!-- Selector de ordenamiento -->
                             <div class="col-12 col-md-4">
                                 <select id="select-ordenar-catalogo" class="form-select">
                                     <option value="recientes">Más recientes</option>
@@ -133,242 +221,69 @@
 
                         </div>
 
-                     <!-- TARJETAS -->
+                        <!-- TARJETAS -->
                         <div class="row g-4" id="catalogo-productos">
-
-                            <!-- Producto 1 -->
-                            <div class="col-12 col-md-6 col-lg-4 tarjeta-vino">
-                                <div class="card h-100 cristal text-white border-0 shadow-sm">
-                                    <img src="assets/imagenes/catalogo-10vinos/1-png.jpg">
-                                    <div class="card-body d-flex flex-column">
-                                        <span class="badge bg-secondary mb-2 align-self-start">Tintos</span>
-                                        <h4 class="card-title">Vino Tinto Clásico</h4>
-                                        <p class="card-text small text-white-50">Proveedor: Viñedo Central</p>
-                                        <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
-                                            <span class="fw-bold fs-5">$65.000</span>
-                                            <button class="btn btn-terracota btn-sm">Agregar</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Producto 2 -->
-                            <div class="col-12 col-md-6 col-lg-4 tarjeta-vino">
-                                <div class="card h-100 cristal text-white border-0 shadow-sm">
-                                    <img src="assets/imagenes/catalogo-10vinos/2-jpng.jpg">
-                                    <div class="card-body d-flex flex-column">
-                                        <span class="badge bg-secondary mb-2 align-self-start">Blancos</span>
-                                        <h4 class="card-title">Vino Blanco Dulce</h4>
-                                        <p class="card-text small text-white-50">Proveedor: Valle de Uva</p>
-                                        <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
-                                            <span class="fw-bold fs-5">$58.000</span>
-                                            <button class="btn btn-terracota btn-sm">Agregar</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Producto 3 -->
-                            <div class="col-12 col-md-6 col-lg-4 tarjeta-vino">
-                                <div class="card h-100 cristal text-white border-0 shadow-sm">
-                                    <img src="assets/imagenes/catalogo-10vinos/3-png.jpg">
-                                    <div class="card-body d-flex flex-column">
-                                        <span class="badge bg-secondary mb-2 align-self-start">Rosados</span>
-                                        <h4 class="card-title">Vino Rosado Suave</h4>
-                                        <p class="card-text small text-white-50">Proveedor: Viña La Esperanza</p>
-                                        <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
-                                            <span class="fw-bold fs-5">$52.000</span>
-                                            <button class="btn btn-terracota btn-sm">Agregar</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Producto 4 -->
-                            <div class="col-12 col-md-6 col-lg-4 tarjeta-vino">
-                                <div class="card h-100 cristal text-white border-0 shadow-sm">
-                                    <img src="assets/imagenes/catalogo-10vinos/4-png.jpg">
-                                    <div class="card-body d-flex flex-column">
-                                        <span class="badge bg-secondary mb-2 align-self-start">Tintos</span>
-                                        <h4 class="card-title">Vino Tinto Reserva</h4>
-                                        <p class="card-text small text-white-50">Proveedor: Don Pedro</p>
-                                        <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
-                                            <span class="fw-bold fs-5">$85.000</span>
-                                            <button class="btn btn-terracota btn-sm">Agregar</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Producto 5 -->
-                            <div class="col-12 col-md-6 col-lg-4 tarjeta-vino">
-                                <div class="card h-100 cristal text-white border-0 shadow-sm">
-                                    <img src="assets/imagenes/catalogo-10vinos/5-png.jpg">
-                                    <div class="card-body d-flex flex-column">
-                                        <span class="badge bg-secondary mb-2 align-self-start">Blancos</span>
-                                        <h4 class="card-title">Vino Blanco Seco</h4>
-                                        <p class="card-text small text-white-50">Proveedor: Alturas del Valle</p>
-                                        <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
-                                            <span class="fw-bold fs-5">$62.000</span>
-                                            <button class="btn btn-terracota btn-sm">Agregar</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Producto 6 -->
-                            <div class="col-12 col-md-6 col-lg-4 tarjeta-vino">
-                                <div class="card h-100 cristal text-white border-0 shadow-sm">
-                                    <img src="assets/imagenes/catalogo-10vinos/6-png.jpg">
-                                    <div class="card-body d-flex flex-column">
-                                        <span class="badge bg-secondary mb-2 align-self-start">Otros</span>
-                                        <h4 class="card-title">Vino Artesanal Mora</h4>
-                                        <p class="card-text small text-white-50">Proveedor: Frutos del Cauca</p>
-                                        <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
-                                            <span class="fw-bold fs-5">$45.000</span>
-                                            <button class="btn btn-terracota btn-sm">Agregar</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Producto 7 -->
-                            <div class="col-12 col-md-6 col-lg-4 tarjeta-vino">
-                                <div class="card h-100 cristal text-white border-0 shadow-sm">
-                                    <img src="assets/imagenes/catalogo-10vinos/7-png.jpg">
-                                    <div class="card-body d-flex flex-column">
-                                        <span class="badge bg-secondary mb-2 align-self-start">Tintos</span>
-                                        <h4 class="card-title">Vino Tinto Cabernet</h4>
-                                        <p class="card-text small text-white-50">Proveedor: Bodega Andina</p>
-                                        <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
-                                            <span class="fw-bold fs-5">$78.000</span>
-                                            <button class="btn btn-terracota btn-sm">Agregar</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Producto 8 -->
-                            <div class="col-12 col-md-6 col-lg-4 tarjeta-vino">
-                                <div class="card h-100 cristal text-white border-0 shadow-sm">
-                                    <img src="assets/imagenes/catalogo-10vinos/8-png.jpg">
-                                    <div class="card-body d-flex flex-column">
-                                        <span class="badge bg-secondary mb-2 align-self-start">Blancos</span>
-                                        <h4 class="card-title">Vino Espumoso</h4>
-                                        <p class="card-text small text-white-50">Proveedor: San Jerónimo</p>
-                                        <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
-                                            <span class="fw-bold fs-5">$70.000</span>
-                                            <button class="btn btn-terracota btn-sm">Agregar</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Producto 9 -->
-                            <div class="col-12 col-md-6 col-lg-4 tarjeta-vino">
-                                <div class="card h-100 cristal text-white border-0 shadow-sm">
-                                    <img src="assets/imagenes/catalogo-10vinos/9-png.jpg">
-                                    <div class="card-body d-flex flex-column">
-                                        <span class="badge bg-secondary mb-2 align-self-start">Rosados</span>
-                                        <h4 class="card-title">Vino Rosado Clásico</h4>
-                                        <p class="card-text small text-white-50">Proveedor: Cava Real</p>
-                                        <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
-                                            <span class="fw-bold fs-5">$54.000</span>
-                                            <button class="btn btn-terracota btn-sm">Agregar</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Producto 10 -->
-                            <div class="col-12 col-md-6 col-lg-4 tarjeta-vino">
-                                <div class="card h-100 cristal text-white border-0 shadow-sm">
-                                    <img src="assets/imagenes/catalogo-10vinos/10-png.jpg">
-                                    <div class="card-body d-flex flex-column">
-                                        <span class="badge bg-secondary mb-2 align-self-start">Tintos</span>
-                                        <h4 class="card-title">Vino Especial Crianza</h4>
-                                        <p class="card-text small text-white-50">Proveedor: Viñedo del Sol</p>
-                                        <div class="mt-auto d-flex justify-content-between align-items-center pt-2">
-                                            <span class="fw-bold fs-5">$92.000</span>
-                                            <button class="btn btn-terracota btn-sm">Agregar</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
+                            <!-- AQUI SE CREAN LOS PRODUCTOS DESDE EL JS-->
+                            <!-- ID para btn carrito: btnAddCarrito -->
                         </div>
-    </section>
+        </section>
 
-</main>
+    </main>
 
     <!-- FOOTER -->
-    <footer class="footer-boronvino cristal mt-5 py-5">
+    <footer class="footer-boronvino cristal mt-4 py-3">
         <div class="container">
-            <div class="row g-4 align-items-start">
+            <div class="row g-3 align-items-center text-center text-md-start">
 
-                <!-- Columna 1: Marca y descripción -->
+                <!-- Columna 1: Marca -->
                 <div class="col-12 col-md-4">
-                    <h3 class="fw-bold mb-3 footer-brand">BORONVINO</h3>
-                    <p class="footer-text">
-                        Vino artesanal elaborado con tradición, dedicación y apoyo a las familias campesinas y pequeños
-                        productores del Valle del Cauca.
+                    <h5 class="fw-bold mb-1 footer-brand">BORONVINO</h5>
+                    <p class="small mb-0 footer-text">
+                        Vino artesanal del Valle del Cauca · Tradición y apoyo a productores locales.
                     </p>
                 </div>
 
-                <!-- Columna 2: Enlaces de navegación -->
-                <div class="col-12 col-md-4 text-md-center">
-                    <h5 class="fw-bold mb-3 footer-subtitle">Navegación</h5>
-                    <ul class="list-unstyled footer-menu">
-                        <li class="mb-2"><a href="index.html" class="footer-link">Inicio</a></li>
-                        <li class="mb-2"><a href="contactanos.html" class="footer-link">Contactenos</a></li>
-                        <li class="mb-2"><a href="sobre-nosotros.html" class="footer-link">Acerca de nosotros</a></li>
-                        <li class="mb-2"><a href="#catalogo" class="footer-link">Catalogo</a></li>
-                        <li class="mb-2"><a href="#login" class="footer-link">Login</a></li>
-                        <li cass="mb-2"><a href="#Carrito" class="footer-link">Carrito de compras</a></li>
+                <!-- Columna 2: Navegación -->
+                <div class="col-12 col-md-4 text-center">
+                    <ul class="list-inline mb-0 small footer-menu">
+                        <li class="list-inline-item mx-2"><a href="index.html" class="footer-link">Inicio</a></li>
+                        <li class="list-inline-item mx-2"><a href="catalogo.html" class="footer-link">Catálogo</a></li>
+                        <li class="list-inline-item mx-2"><a href="sobre-nosotros.html" class="footer-link">Nosotros</a>
+                        </li>
+                        <li class="list-inline-item mx-2"><a href="contactanos.html" class="footer-link">Contáctenos</a>
+                        </li>
+                        <li class="list-inline-item mx-2"><a href="registro/registro.html"
+                                class="footer-link">Registro</a></li>
                     </ul>
                 </div>
 
-                <!-- Columna 3: Información de contacto -->
+                <!-- Columna 3: Contacto y redes -->
                 <div class="col-12 col-md-4 text-md-end">
-                    <h5 class="fw-bold mb-3 footer-subtitle">Contacto</h5>
-                    <p class="mb-1 footer-text">
-                        <i class="fa-solid fa-location-dot me-2"></i>Valle del Cauca, Colombia
+                    <p class="small mb-1 footer-text">
+                        <i class="fa-solid fa-envelope me-1"></i>info@boronvino.com
                     </p>
-                    <p class="mb-2 footer-text" target="_blank">
-                        <i class="fa-solid fa-envelope me-2"></i>info@boronvino.com
-                    </p>
-
-                    <ul class="list-unstyled footer-social mt-3 mb-3">
-                        <li class="mb-2">
-                            <a target="_blank">
-                                <i class="fa-brands fa-instagram me-2"></i>Instagram
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a>
-                                <i class="fa-brands fa-facebook-f me-2"></i>Facebook
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a>
-                                <i class="fa-brands fa-tiktok me-2"></i>TikTok
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a>
-                                <i class="fa-brands fa-whatsapp me-2"></i>WhatsApp
-                            </a>
-                        </li>
-                    </ul>
-
-                    <a href="#botonTOcatalogo" class="btn btn-sm btn-terracota mt-2">Visitar Tienda</a>
+                    <div class="d-flex justify-content-center justify-content-md-end align-items-center gap-3">
+                        <div class="footer-social">
+                            <a href="#" target="_blank" class="footer-link me-2" aria-label="Instagram"><i
+                                    class="fa-brands fa-instagram"></i></a>
+                            <a href="#" target="_blank" class="footer-link me-2" aria-label="Facebook"><i
+                                    class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" target="_blank" class="footer-link me-2" aria-label="TikTok"><i
+                                    class="fa-brands fa-tiktok"></i></a>
+                            <a href="#" target="_blank" class="footer-link" aria-label="WhatsApp"><i
+                                    class="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                        <a href="catalogo.html" class="btn btn-sm btn-terracota">Visitar Tienda</a>
+                    </div>
                 </div>
+
             </div>
 
-            <hr class="my-4 footer-divider">
+            <hr class="my-2 footer-divider">
 
             <div class="text-center">
-                <p class="m-0 footer-copy">&copy; 2026 BoronVino. Todos los derechos reservados.</p>
+                <p class="m-0 small footer-copy">&copy; 2026 BoronVino · Valle del Cauca, Colombia · Todos los derechos
+                    reservados.</p>
             </div>
         </div>
     </footer>
@@ -377,7 +292,12 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Nuestros JS -->
-    <script src="js/catalogo.js"></script>
+    <script type="module" src="js/catalogo.js"></script>
+    <script type="module" src="js/carritoVistaLateral.js"></script>
+
+    <!-- SWEET ALERT JIJIJIJI -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="module" src="./js/navbarSesion.js"></script>
 
 </body>
 

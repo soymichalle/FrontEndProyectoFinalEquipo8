@@ -5,19 +5,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Contáctanos | BoronVino</title>
+    <title>Sobre nosotros | BoronVino</title>
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <!-- Font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 
+    <!-- Libreria Intl-tel-input para indicativo de país -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@29.5.7/dist/css/intlTelInput.min.css">
+
     <!-- Estilos propios -->
     <link href="assets/styles.css" rel="stylesheet">
+
+    <!--favicon-->
+    <link rel="icon" type="image/svg+xml" href="./assets/imagenes/logos/logoicono.svg">
+    <link rel="apple-touch-icon" href="./assets/imagenes/logos/logoicono.svg">
 </head>
 
 <body>
@@ -41,27 +51,45 @@
 
                     <ul class="navbar-nav mx-auto nav-links-bv">
                         <li class="nav-item">
-                            <a class="nav-link" href="index.html">Inicio</a>
+                            <a class="texto-blanco nav-link" href="index.html">Inicio</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="sobre-nosotros.html">Sobre nosotros</a>
+                            <a class="texto-blanco nav-link" href="catalogo.html">Catálogo</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="texto-blanco nav-link" href="sobre-nosotros.html">Sobre nosotros</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="contactanos.html">Contacto</a>
+                            <a class="texto-blanco nav-link" href="contactanos.html">Contacto</a>
                         </li>
                     </ul>
 
                     <div class="nav-acciones d-flex align-items-center gap-2">
-                        <a href="login.html" class="btn-login" aria-label="Iniciar sesión">
+                        <span id="navSaludo" class="text-white small fw-semibold d-none"></span>
+
+                        <a id="btnLoginNav" href="iniciar-sesion/iniciar-sesion.html" class="btn btn-terracota"
+                            aria-label="Iniciar sesión">
                             <i class="fa-solid fa-user"></i>
-                            <span class="btn-login-texto">Login</span>
+                            <span class="btn-login-texto">Iniciar sesión</span>
                         </a>
-                        <a href="carrito.html" class="btn-carrito" aria-label="Carrito de compras, 0 productos">
-                            <i class="fa-solid fa-cart-shopping"></i>
+
+                        <a id="btnRegistroNav" href="registro/registro.html" class="btn btn-terracota">
+                            <i class="fa-solid fa-user-plus"></i>
+                            Registrarse
+                        </a>
+
+                        <button id="btnLogoutNav" type="button" class="btn btn-eliminar d-none">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Cerrar sesión
+                        </button>
+
+                        <a href="carrito/carrito.html" class="btn btn-terracota position-relative btn-carrito"
+                            aria-label="Carrito de compras, 0 productos">
+                            <img src="assets/imagenes/iconos/botellaVino.svg" alt="Carrito" class="icono-carrito">
                             <span class="carrito-badge">0</span>
                         </a>
                     </div>
-
                 </div>
             </div>
         </nav>
@@ -70,38 +98,27 @@
     <main class="main">
 
         <!-- ORIGEN -->
-        <section id="origen" class="origen py-5">
-            <div class="container">
+        <section id="origen" class="py-5">
+            <div class="origen">
                 <div class="container cristal py-5 px-4">
-
-                    <h2 class="text-center mb-4">EL ORIGEN</h2>
-
+                    <h2 class="texto-crema text-center mb-4">EL ORIGEN</h2>
                     <div class="row g-4">
 
                         <div class="col-12 col-md-6 p-4">
-                            <div class="parrafoOrigen">
-                                <p class="lead">
-                                    BoronVino nació entre viñedos y tradiciones. En las tierras fértiles del Valle del
-                                    Cauca, donde el sol acaricia las uvas Isabella y las familias campesinas heredan el
-                                    arte de fermentar, decidimos crear un espacio para que sus historias llegaran más
-                                    lejos. No somos una bodega industrial: somos el puente entre el trabajo de manos
-                                    artesanas y tu mesa.
-                                </p>
-
-                            </div>
+                            <p class="subtitle texto-crema lead">
+                                BoronVino nació en el Valle del Cauca para conectar a los
+                                productores artesanales con más personas.
+                                Somos el puente entre las tradiciones vitivinícolas de la región
+                                y quienes buscan productos auténticos y de calidad.
+                            </p>
                         </div>
 
                         <div class="col-12 col-md-6 p-4">
-                            <div class="parrafoOrigen">
-                                <p class="lead">
-                                    Cada botella es un pedazo de nuestra tierra. Lo que empezó como un proyecto entre
-                                    amigos apasionados por el vino artesanal, hoy es una vitrina para los pequeños
-                                    productores vallunos. Creemos que detrás de cada sorbo hay una familia, una cosecha
-                                    y una tradición que merece ser contada. Por eso seleccionamos cada vino, café y
-                                    fruta con el mismo cuidado con el que se elige un buen abrazo.
-                                </p>
-
-                            </div>
+                            <p class="subtitle texto-crema lead">
+                                Cada producto refleja el esfuerzo y la historia de las familias que lo elaboran.
+                                Por eso apoyamos a los pequeños productores vallunos, seleccionando vinos,
+                                cafés y frutas con cuidado y respeto por su tradición.
+                            </p>
                         </div>
 
                     </div>
@@ -112,17 +129,18 @@
         <!-- LO QUE NOS DEFINE -->
         <section id="nos-define" class="py-5">
             <div class="container text-center">
-                <h2 class="mb-5" style="color: var(--blanco-marfil);">Lo que nos define</h2>
+                <h2 class="mb-5" style="color: var(--blanco-marfil);">LO QUE NOS DEFINE</h2>
 
                 <div class="row g-4">
 
                     <div class="col-12 col-md-4">
                         <div class="cristal py-5">
                             <div class="p-3">
-                                <img src="imagenes/icono1.svg" alt="Apoyo Local" class="img-fluid mb-3"
+                                <img src="assets/imagenes/iconos/icono1.svg" alt="Apoyo Local" class="img-fluid mb-3"
                                     style="max-width: 80px;">
                                 <h4 class="fw-bold">Apoyo Local</h4>
-                                <p>Visibilizamos a los pequeños productores y familias campesinas del Valle del Cauca.
+                                <p class="subtitle">Visibilizamos a los productores y familias campesinas del Valle del
+                                    Cauca.
                                 </p>
                             </div>
                         </div>
@@ -131,10 +149,11 @@
                     <div class="col-12 col-md-4">
                         <div class="cristal py-5">
                             <div class="p-3">
-                                <img src="imagenes/icono3.svg" alt="Especialización" class="img-fluid mb-3"
-                                    style="max-width: 80px;">
+                                <img src="assets/imagenes/iconos/icono3.svg" alt="Especialización"
+                                    class="img-fluid mb-3" style="max-width: 80px;">
                                 <h4 class="fw-bold">Especialización</h4>
-                                <p>Expertos en vinos artesanales de uva Isabella, café y frutas de la región.</p>
+                                <p class="subtitle">Expertos en vinos artesanales de uva Isabella, café y frutas de la
+                                    región.</p>
                             </div>
                         </div>
                     </div>
@@ -142,10 +161,11 @@
                     <div class="col-12 col-md-4">
                         <div class="cristal py-5">
                             <div class="p-3">
-                                <img src="imagenes/icono2.svg" alt="Historias con Origen" class="img-fluid mb-3"
-                                    style="max-width: 80px;">
+                                <img src="assets/imagenes/iconos/icono2.svg" alt="Historias con Origen"
+                                    class="img-fluid mb-3" style="max-width: 80px;">
                                 <h4 class="fw-bold">Historias con Origen</h4>
-                                <p>Cada botella cuenta la historia y la tradición del artesano que la elaboró.</p>
+                                <p class="subtitle">Cada botella cuenta la historia y la tradición del artesano que la
+                                    elaboró.</p>
                             </div>
                         </div>
                     </div>
@@ -157,24 +177,25 @@
         <section id="nuestros-vinos">
             <div class="container">
                 <div class="row text-center">
-                    <h2 id="title_carrusel">NUESTROS VINOS</h2>
+                    <h2 id="title_carrusel" class="texto-oliva">NUESTROS VINOS</h2>
                 </div>
                 <!-- Carrusel -->
                 <div id="carruselFrutas" class="carousel slide" data-bs-ride="carousel">
                     <div class="carousel-inner">
                         <!-- Divs para imagenes de frutas -->
                         <div id="foto1_vinoCafe" class="carousel-item active">
-                            <img class="d-block w-75  mx-auto img-fluid"
-                                src="/images-carrusel-aboutUs/foto-vinoCafe-aboutUs.png" alt="Imagen Vino de Cafe">
+                            <img class="d-block w-50  mx-auto img-fluid"
+                                src="assets/imagenes/images-carrusel-aboutUs/foto-vinoCafe-aboutUs.png"
+                                alt="Imagen Vino de Cafe">
                         </div>
                         <div id="foto2_vinoUva" class="carousel-item">
-                            <img class="d-block w-75 mx-auto img-fluid"
-                                src="/images-carrusel-aboutUs/foto-vinoUva-aboutUs.png"
+                            <img class="d-block w-50 mx-auto img-fluid"
+                                src="assets/imagenes/images-carrusel-aboutUs/foto-vinoUva-aboutUs.png"
                                 alt="Imagen de vino de uva Isabel">
                         </div>
                         <div id="foto3_vinoMaracuya" class="carousel-item">
-                            <img class="d-block w-75 mx-auto img-fluid"
-                                src="/images-carrusel-aboutUs/foto-vinoMaracuya-aboutUs.png"
+                            <img class="d-block w-50 mx-auto img-fluid"
+                                src="assets/imagenes/images-carrusel-aboutUs/foto-vinoMaracuya-aboutUs.png"
                                 alt="Imagen de vino de maracuyá">
                         </div>
                     </div>
@@ -190,33 +211,13 @@
                     </button>
 
                 </div>
-                <div id="foto2_vinoUva" class="carousel-item">
-                    <img class="d-block w-80 h-10 img-fluid shadow-lg rounded"
-                        src="/images-carrusel-aboutUs/foto-vinoUva-aboutUs.png" alt="Imagen de vino de uva Isabel">
-                </div>
-                <div id="foto3_vinoMaracuya" class="carousel-item">
-                    <img class="d-block w-80 h-10 img-fluid shadow-lg rounded"
-                        src="/images-carrusel-aboutUs/foto-vinoMaracuya-aboutUs.png" alt="Imagen de vino de maracuyá">
-                </div>
 
-                <!-- Flecha anterior -->
-                <button class="carousel-control-prev" type="button" data-bs-target="#carruselFrutas"
-                    data-bs-slide="next">
-                    <span class="carousel-control-prev-icon"></span>
-                </button>
-                <!-- Flecha siguiente -->
-                <button class="carousel-control-next" type="button" data-bs-target="#carruselFrutas"
-                    data-bs-slide="next">
-                    <span class="carousel-control-next-icon"></span>
-                </button>
-
-            </div>
             </div>
             <!-- Botón "Ver Catálogo" -->
-            <div id="botonTOcatalogo" class="container">
+            <div id="botonTOcatalogo" class="row">
                 <div class="hero-content">
                     <h4>Descubre nuestros vinos artesanales</h4>
-                    <button class="btn btn-danger">Ver catálogo</button>
+                    <button href="catalogo.html" class="btn btn-terracota">Ver catálogo</button>
                 </div>
             </div>
             </div>
@@ -224,64 +225,176 @@
 
 
         <!-- EQUIPO -->
-        <section id="equipo" class="py-5 px-5">
-            <div class="equipo">
+        <section id="equipo" style="padding-inline: 7rem;">
 
-                <div class="cristal text-center mb-3 col-8 mx-auto">
-                    <h2 class="mt-3">NUESTRO EQUIPO</h2>
+            <div class="text-center mb-3 col-8 mx-auto">
+                <h2 class="mt-3 texto-crema">NUESTRO EQUIPO</h2>
+            </div>
+
+            <div class="row justify-content-center m-3">
+
+                <div class="col-12 col-md-2">
+                    <button class="flip-card">
+                        <div class="flip-card-front">
+                            <img class="img-fluid w-100 rounded" src="assets/imagenes/images-us/Andres.png"
+                                alt="Integrante: Andres">
+                        </div>
+                        <div class="flip-card-back">
+                            <h5>Andres</h5>
+                            <p>Desarrollador</p>
+                            <a href="https://github.com/Andref-og22" class="btn-terracota" target="_blank"
+                                aria-label="GitHub de Andrés">GitHub</a>
+                        </div>
+                    </button>
                 </div>
 
-                <div class="row align-items-center g-4 p-3">
+                <div class="col-12 col-md-2">
+                    <button class="flip-card">
+                        <div class="flip-card-front">
+                            <img class="img-fluid w-100 rounded" src="assets/imagenes/images-us/Cristian.png"
+                                alt="Integrante: Cristian">
+                        </div>
+                        <div class="flip-card-back">
+                            <h5>Cristian</h5>
+                            <p>Desarrollador</p>
+                            <a href="https://github.com/crtiandev" class="btn-terracota" target="_blank"
+                                aria-label="GitHub de Andrés">GitHub</a>
+                        </div>
+                    </button>
+                </div>
 
-                    <!-- PRIMERA COLUMNA DE FOTOS -->
-                    <div class="col-6 col-md-3">
-                        <div class="row g-3">
+                <div class="col-12 col-md-2">
+                    <button class="flip-card">
+                        <div class="flip-card-front">
+                            <img class="img-fluid w-100 rounded" src="assets/imagenes/images-us/Johan.png"
+                                alt="Integrante: Johan">
+                        </div>
+                        <div class="flip-card-back">
+                            <h5>Johan</h5>
+                            <p>Desarrollador</p>
+                            <a href="https://github.com/jgonsaza2017-oss" class="btn-terracota" target="_blank"
+                                aria-label="GitHub de Andrés">GitHub</a>
+                        </div>
+                    </button>
+                </div>
 
-                            <div class="col-12">
-                                <img class="img-fluid w-100 rounded" src="imagenes/us/Andres.png"
-                                    alt="Integrante: Andres">
+                <div class="col-12 col-md-2">
+                    <button class="flip-card">
+                        <div class="flip-card-front">
+                            <img class="img-fluid w-100 rounded" src="assets/imagenes/images-us/Kevin.png"
+                                alt="Integrante: Kevin">
+                        </div>
+                        <div class="flip-card-back">
+                            <h5>Kevin</h5>
+                            <p>Desarrollador</p>
+                            <a href="https://github.com/KevinGarzonF" class="btn-terracota" target="_blank"
+                                aria-label="GitHub de Andrés">GitHub</a>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="col-12 col-md-2">
+                    <button class="flip-card">
+                        <div class="flip-card-front">
+                            <img class="img-fluid w-100 rounded" src="assets/imagenes/images-us/Michalle.png"
+                                alt="Integrante: Michalle">
+                        </div>
+                        <div class="flip-card-back">
+                            <h5>Michalle</h5>
+                            <p>Desarrolladora</p>
+                            <a href="https://github.com/soymichalle" class="btn-terracota" target="_blank"
+                                aria-label="GitHub de Andrés">GitHub</a>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="equipo">
+
+                <!-- DESCRIPCIÓN -->
+                <div class="text-center mb-2">
+                    <span class="subtitle texto-crema text-uppercase">lo que nos representa</span>
+                </div>
+
+                <div class="text-align-justify">
+
+                    <div class=" mb-5">
+                        <div class="row">
+                            <div class="col-12 col-md-4">
+                                <p class="text-align-justify">
+                                    Somos cinco personas con trayectorias, profesiones y formas de pensar
+                                    distintas, unidas por una misma meta. Convertirnos en desarrolladores
+                                    Java.
+                                </p>
                             </div>
-
-                            <div class="col-12">
-                                <img class="img-fluid w-100 rounded" src="imagenes/us/Cristian.png"
-                                    alt="Integrante: Cristian">
+                            <div class="col-12 col-md-4">
+                                <p class="text-align-justify">
+                                    Este proyecto nos permitió demostrar lo que somos como equipo.
+                                    La comunicación, la escucha y la empatía hicieron que
+                                    trabajar juntos fuera natural y fluido.
+                                </p>
                             </div>
-
-                            <div class="col-12">
-                                <img class="img-fluid w-100 rounded" src="imagenes/us/Johan.png"
-                                    alt="Integrante: Johan">
+                            <div class="col-12 col-md-4">
+                                <p class="text-align-justify">
+                                    También nos caracterizan la responsabilidad y el compromiso.
+                                    Nos apoyamos cuando alguien necesita una mano
+                                    y nos exigimos entregar un trabajo de calidad.
+                                </p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- SEGUNDA COLUMNA DE FOTOS -->
-                    <div class="col-6 col-md-3">
-                        <div class="row g-3">
-                            <div class="col-12">
-                                <img class="img-fluid w-100 rounded" src="imagenes/us/Kevin.png"
-                                    alt="Integrante: Kevin">
-                            </div>
+                    <div class="row justify-content-center m-3 g-3">
+                     
 
-                            <div class="col-12">
-                                <img class="img-fluid w-100 rounded" src="imagenes/us/Michalle.png"
-                                    alt="Integrante: Michalle">
+                        <div class="col-12 col-md-2">
+                            <div class="card h-100"> 
+                                <div
+                                    class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                                    
+                                    <p class="mb-0 fw-semibold texto-terracota">Escuchamos y resolvemos juntos.</p>
+                                </div>
                             </div>
                         </div>
+
+                        <div class="col-12 col-md-2">
+                            <div class="card h-100">
+                                <div
+                                    class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                                    <p class="mb-0 fw-semibold texto-terracota">Ganamos y aprendemos como equipo.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-2">
+                            <div class="card h-100">
+                                <div
+                                    class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                                    <p class="mb-0 fw-semibold texto-terracota">Valoramos las ideas y las perspectivas.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-2">
+                            <div class="card h-100">
+                                <div
+                                    class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                                    <p class="mb-0 fw-semibold texto-terracota">Respetamos el compromiso y empeño.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-2">
+                            <div class="card h-100">
+                                <div
+                                    class="card-body d-flex flex-column justify-content-center align-items-center text-center">
+                                    <p class="mb-0 fw-semibold texto-terracota">Buscamos mejorar en cada paso.</p>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
-
-                    <!-- DESCRIPCIÓN -->
-                    <div class="col-12 col-md-6">
-
-                        <p>
-                            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Magni possimus perferendis
-                            suscipit. Accusamus consequuntur iusto possimus quaerat temporibus adipisci est sunt illo
-                            delectus, quibusdam vel modi magnam voluptate dignissimos ratione! Lorem ipsum dolor sit
-                            amet consectetur adipisicing elit. Alias in dolores cumque perspiciatis rem consectetur
-                            assumenda adipisci voluptatum minima nemo eaque possimus doloremque est nulla, a
-                            repellendus! Amet, sint? Sit?
-                        </p>
-                    </div>
-
                 </div>
             </div>
         </section>
@@ -289,79 +402,68 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="footer-boronvino cristal mt-5 py-5">
+    <footer class="footer-boronvino cristal mt-4 py-3">
         <div class="container">
-            <div class="row g-4 align-items-start">
+            <div class="row g-3 align-items-center text-center text-md-start">
 
-                <!-- Columna 1: Marca y descripción -->
+                <!-- Columna 1: Marca -->
                 <div class="col-12 col-md-4">
-                    <h3 class="fw-bold mb-3 footer-brand">BORONVINO</h3>
-                    <p class="footer-text">
-                        Vino artesanal elaborado con tradición, dedicación y apoyo a las familias campesinas y pequeños
-                        productores del Valle del Cauca.
+                    <h5 class="fw-bold mb-1 footer-brand">BORONVINO</h5>
+                    <p class="small mb-0 footer-text">
+                        Vino artesanal del Valle del Cauca · Tradición y apoyo a productores locales.
                     </p>
                 </div>
 
-                <!-- Columna 2: Enlaces de navegación -->
-                <div class="col-12 col-md-4 text-md-center">
-                    <h5 class="fw-bold mb-3 footer-subtitle">Navegación</h5>
-                    <ul class="list-unstyled footer-menu">
-                        <li class="mb-2"><a href="index.html" class="footer-link">Inicio</a></li>
-                        <li class="mb-2"><a href="contactanos.html" class="footer-link">Contactenos</a></li>
-                        <li class="mb-2"><a href="sobre-nosotros.html" class="footer-link">Acerca de nosotros</a></li>
-                        <li class="mb-2"><a href="#catalogo" class="footer-link">Catalogo</a></li>
-                        <li class="mb-2"><a href="#login" class="footer-link">Login</a></li>
-                        <li cass="mb-2"><a href="#Carrito" class="footer-link">Carrito de compras</a></li>
+                <!-- Columna 2: Navegación -->
+                <div class="col-12 col-md-4 text-center">
+                    <ul class="list-inline mb-0 small footer-menu">
+                        <li class="list-inline-item mx-2"><a href="index.html" class="footer-link">Inicio</a></li>
+                        <li class="list-inline-item mx-2"><a href="catalogo.html" class="footer-link">Catálogo</a></li>
+                        <li class="list-inline-item mx-2"><a href="sobre-nosotros.html" class="footer-link">Nosotros</a>
+                        </li>
+                        <li class="list-inline-item mx-2"><a href="contactanos.html" class="footer-link">Contáctenos</a>
+                        </li>
+                        <li class="list-inline-item mx-2"><a href="registro/registro.html"
+                                class="footer-link">Registro</a></li>
                     </ul>
                 </div>
 
-                <!-- Columna 3: Información de contacto -->
+                <!-- Columna 3: Contacto y redes -->
                 <div class="col-12 col-md-4 text-md-end">
-                    <h5 class="fw-bold mb-3 footer-subtitle">Contacto</h5>
-                    <p class="mb-1 footer-text">
-                        <i class="fa-solid fa-location-dot me-2"></i>Valle del Cauca, Colombia
+                    <p class="small mb-1 footer-text">
+                        <i class="fa-solid fa-envelope me-1"></i>info@boronvino.com
                     </p>
-                    <p class="mb-2 footer-text" target="_blank">
-                        <i class="fa-solid fa-envelope me-2"></i>info@boronvino.com
-                    </p>
-
-                    <ul class="list-unstyled footer-social mt-3 mb-3">
-                        <li class="mb-2">
-                            <a target="_blank">
-                                <i class="fa-brands fa-instagram me-2"></i>Instagram
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a>
-                                <i class="fa-brands fa-facebook-f me-2"></i>Facebook
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a>
-                                <i class="fa-brands fa-tiktok me-2"></i>TikTok
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <a>
-                                <i class="fa-brands fa-whatsapp me-2"></i>WhatsApp
-                            </a>
-                        </li>
-                    </ul>
-
-                    <a href="#botonTOcatalogo" class="btn btn-sm btn-terracota mt-2">Visitar Tienda</a>
+                    <div class="d-flex justify-content-center justify-content-md-end align-items-center gap-3">
+                        <div class="footer-social">
+                            <a href="#" target="_blank" class="footer-link me-2" aria-label="Instagram"><i
+                                    class="fa-brands fa-instagram"></i></a>
+                            <a href="#" target="_blank" class="footer-link me-2" aria-label="Facebook"><i
+                                    class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" target="_blank" class="footer-link me-2" aria-label="TikTok"><i
+                                    class="fa-brands fa-tiktok"></i></a>
+                            <a href="#" target="_blank" class="footer-link" aria-label="WhatsApp"><i
+                                    class="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                        <a href="catalogo.html" class="btn btn-sm btn-terracota">Visitar Tienda</a>
+                    </div>
                 </div>
+
             </div>
 
-            <hr class="my-4 footer-divider">
+            <hr class="my-2 footer-divider">
 
             <div class="text-center">
-                <p class="m-0 footer-copy">&copy; 2026 BoronVino. Todos los derechos reservados.</p>
+                <p class="m-0 small footer-copy">&copy; 2026 BoronVino · Valle del Cauca, Colombia · Todos los derechos
+                    reservados.</p>
             </div>
         </div>
     </footer>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/flip-cards.js"></script>
+    <script type="module" src="js/carritoVistaLateral.js"></script>
+    <script type="module" src="js/navbarSesion.js"></script>
 
 </body>
 
