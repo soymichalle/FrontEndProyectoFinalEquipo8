@@ -24,6 +24,10 @@
 
     <!-- Estilos propios -->
     <link href="assets/styles.css" rel="stylesheet">
+
+    <!--favicon-->
+    <link rel="icon" type="image/svg+xml" href="./assets/imagenes/logos/logoicono.svg">
+    <link rel="apple-touch-icon" href="./assets/imagenes/logos/logoicono.svg">
 </head>
 
 <body>
@@ -73,7 +77,7 @@
                             <i class="fa-solid fa-user-plus"></i>
                             Registrarse
                         </a>
-                                                
+
                         <button id="btnLogoutNav" type="button" class="btn btn-eliminar d-none">
                             <i class="fa-solid fa-right-from-bracket"></i>
                             Cerrar sesión
@@ -132,32 +136,38 @@
                                 <h6 class="fw-bold mb-2">Categoría</h6>
 
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="tradicionales" name="categoria">
+                                    <input class="form-check-input" type="checkbox" id="tradicionales" name="categoria"
+                                        value="tradicionales">
                                     <label class="form-check-label" for="tradicionales">Tradicionales</label>
                                 </div>
 
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="tintos" name="categoria">
+                                    <input class="form-check-input" type="checkbox" id="tintos" name="categoria"
+                                        value="tintos">
                                     <label class="form-check-label" for="tintos">Tintos</label>
                                 </div>
 
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="blancos" name="categoria">
+                                    <input class="form-check-input" type="checkbox" id="blancos" name="categoria"
+                                        value="blancos">
                                     <label class="form-check-label" for="blancos">Blancos</label>
                                 </div>
 
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="rosados" name="categoria">
+                                    <input class="form-check-input" type="checkbox" id="rosados" name="categoria"
+                                        value="rosados">
                                     <label class="form-check-label" for="rosados">Rosados</label>
                                 </div>
 
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="espumosos" name="categoria">
+                                    <input class="form-check-input" type="checkbox" id="espumosos" name="categoria"
+                                        value="espumosos">
                                     <label class="form-check-label" for="espumosos">Espumosos</label>
                                 </div>
 
                                 <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="otros" name="categoria">
+                                    <input class="form-check-input" type="checkbox" id="otros" name="categoria"
+                                        value="otros">
                                     <label class="form-check-label" for="otros">Otros</label>
                                 </div>
                             </div>
@@ -218,10 +228,14 @@
                         </div>
 
                         <!-- TARJETAS -->
-                        <div class="row g-4" id="catalogo-productos">
-                            <!-- AQUI SE CREAN LOS PRODUCTOS DESDE EL JS-->
-                            <!-- ID para btn carrito: btnAddCarrito -->
+                        <div class="catalogo-scroll">
+                            <div class="row g-4" id="catalogo-productos">
+                                <!-- AQUI SE CREAN LOS PRODUCTOS DESDE EL JS-->
+                            </div>
                         </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
     </main>

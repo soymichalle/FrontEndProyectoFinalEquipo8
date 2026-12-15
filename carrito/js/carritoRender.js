@@ -31,7 +31,7 @@ function renderizarCarrito() {
 
     // * Se valida si el carrito está vacío
     if (carrito.length === 0) {
-        contenedor.innerHTML = "<p>Tu carrito está vacío.</p>";
+        contenedor.innerHTML = `<p class="fs-4 fw-medium">Tu carrito está vacío.</p>`;
         return;
     }
 

@@ -23,6 +23,10 @@
 
     <!-- Estilos propios -->
     <link href="assets/styles.css" rel="stylesheet">
+
+    <!--favicon-->
+    <link rel="icon" type="image/svg+xml" href="./assets/imagenes/logos/logoicono.svg">
+    <link rel="apple-touch-icon" href="./assets/imagenes/logos/logoicono.svg">
 </head>
 
 <body class="body-solid">
@@ -272,8 +276,12 @@
                                 <div
                                     class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-light-subtle">
                                     <span class="texto-oliva fw-bold fs-5">$85.000 COP</span>
-                                    <a href="catalogo.html"
-                                        class="btn btn-sm btn-terracota px-4 rounded-pill">Comprar</a>
+                                    <button type="button"
+                                        class="btn btn-sm btn-terracota px-4 rounded-pill btn-comprar-inicio"
+                                        data-id="destacado-isabella" data-nombre="Vino Tinto Isabella"
+                                        data-precio="85000" data-categoria="Cepa Isabella"
+                                        data-proveedor="Valle del Cauca"
+                                        data-imagen="assets/imagenes/images-carrusel-aboutUs/foto-vinoUva-aboutUs.png">Comprar</button>
                                 </div>
                             </div>
                         </article>
@@ -333,10 +341,14 @@
                                     Notas tostadas de café combinadas con cuerpo suave y un final acaramelado.
                                 </p>
                                 <div
-                                    class="d-flex justify-content-between align-items-center border-top border-light-subtle">
+                                    class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-light-subtle">
                                     <span class="texto-oliva fw-bold fs-5">$92.000 COP</span>
-                                    <a href="catalogo.html"
-                                        class="btn btn-sm btn-terracota px-4 rounded-pill">Comprar</a>
+                                    <button type="button"
+                                        class="btn btn-sm btn-terracota px-4 rounded-pill btn-comprar-inicio"
+                                        data-id="destacado-cafe" data-nombre="Vino Artesanal de Café"
+                                        data-precio="92000" data-categoria="Especial de Altura"
+                                        data-proveedor="Valle del Cauca"
+                                        data-imagen="assets/imagenes/images-carrusel-aboutUs/foto-vinoCafe-aboutUs.png">Comprar</button>
                                 </div>
                             </div>
                         </article>
@@ -397,8 +409,11 @@
                                 <div
                                     class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-light-subtle">
                                     <span class="texto-oliva fw-bold fs-5">$78.000 COP</span>
-                                    <a href="catalogo.html"
-                                        class="btn btn-sm btn-terracota px-4 rounded-pill">Comprar</a>
+                                    <button type="button"
+                                        class="btn btn-sm btn-terracota px-4 rounded-pill btn-comprar-inicio"
+                                        data-id="destacado-maracuya" data-nombre="Vino de Maracuyá" data-precio="78000"
+                                        data-categoria="Frutos Tropicales" data-proveedor="Valle del Cauca"
+                                        data-imagen="assets/imagenes/images-carrusel-aboutUs/foto-vinoMaracuya-aboutUs.png">Comprar</button>
                                 </div>
                             </div>
                         </article>
@@ -414,6 +429,7 @@
 
             </div>
         </section>
+
 
         <!-- PRUEBA SOCIAL -->
         <section class="prueba-social">
@@ -575,6 +591,47 @@
     <script src="js/lista-productores.js"></script>
     <script type="module" src="js/carritoVistaLateral.js"></script>
     <script type="module" src="./js/navbarSesion.js"></script>
+    <script type="module">
+        import { notificarError } from "./js/alertas.js";
+        import { agregarProducto } from "./carrito/js/carrito.js";
+        import {
+            renderizarCarritoLateral,
+            abrirCarritoLateral,
+            actualizarContadorNavbar
+        } from "./js/carritoVistaLateral.js";
+
+        document.addEventListener("click", (event) => {
+            const boton = event.target.closest(".btn-comprar-inicio[data-id]");
+            if (!boton) return;
+
+            const precio = Number(boton.dataset.precio);
+            if (!boton.dataset.nombre || Number.isNaN(precio) || precio <= 0) {
+                notificarError("No se encontró la información del producto");
+                return;
+            }
+
+            const productoDestacado = {
+                id: boton.dataset.id,
+                nombre: boton.dataset.nombre,
+                precio,
+                categoria: boton.dataset.categoria || "Vino artesanal",
+                proveedor: boton.dataset.proveedor || "BoronVino",
+                imagen: boton.dataset.imagen || "",
+                stock: 10
+            };
+
+            try {
+                const agregado = agregarProducto(productoDestacado);
+                if (!agregado) return;
+            } catch (error) {
+                console.error("Error en agregarProducto / alerta:", error);
+            }
+
+            actualizarContadorNavbar();
+            renderizarCarritoLateral();
+            abrirCarritoLateral();
+        });
+    </script>
 
 </body>
 
