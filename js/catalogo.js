@@ -10,9 +10,9 @@ import { VINOS_BASE } from "./vinos-base.js";
 document.addEventListener("DOMContentLoaded", function () {
 
     const contenedor = document.getElementById("catalogo-productos");
-    const inputBuscar = document.getElementById("input-buscar");
-    const btnBuscar = document.getElementById("btn-buscar");
-    const selectOrdenar = document.getElementById("select-ordenar");
+    const inputBuscar = document.getElementById("input-buscar-catalogo");
+    const btnBuscar = document.getElementById("btn-buscar-catalogo");
+    const selectOrdenar = document.getElementById("select-ordenar-catalogo");
 
     // Elementos de filtros
     const filtroPrecio = document.getElementById("filtro-precio");
@@ -125,25 +125,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const categoria = normalizarTexto(categoriaProducto);
 
-        const categoriasConocidas = [
-            "tradicional",
-            "tinto",
-            "blanco",
-            "rosado",
-            "espumoso"
-        ];
+        const equivalencias = {
+            tradicionales: ["tradicional", "tradicionales"],
+            tintos: ["tinto", "tintos"],
+            blancos: ["blanco", "blancos"],
+            rosados: ["rosado", "rosados"],
+            espumosos: ["espumoso", "espumosos"]
+        };
+
+        const categoriasConocidas = Object.values(equivalencias).flat();
 
         return categoriasSeleccionadas.some(filtro => {
 
             const seleccion = normalizarTexto(filtro);
 
             if (seleccion === "otros") {
-                return !categoriasConocidas.some(tipo =>
-                    categoria.includes(tipo)
-                );
+                return !categoriasConocidas.includes(categoria);
             }
 
-            return categoria.includes(seleccion.replace(/s$/, ""));
+            const valores = equivalencias[seleccion] || [seleccion];
+
+            return valores.includes(categoria);
 
         });
     }
@@ -206,18 +208,22 @@ document.addEventListener("DOMContentLoaded", function () {
         // BUSCADOR
         if (texto !== "") {
 
-            lista = lista.filter(function (vino) {
+            const busqueda = normalizarTexto(texto);
 
-                const nombreOk = vino.nombre &&
-                    vino.nombre.toLowerCase().includes(texto);
+            lista = lista.filter(vino => {
 
-                const categoriaOk = vino.categoria &&
-                    vino.categoria.toLowerCase().includes(texto);
+                const camposBusqueda = [
+                    vino.nombre,
+                    vino.categoria,
+                    vino.proveedor,
+                    vino.descripcion
+                ];
 
-                return nombreOk || categoriaOk;
+                return camposBusqueda.some(campo =>
+                    normalizarTexto(campo).includes(busqueda)
+                );
 
             });
-
         }
 
         // ORDENAMIENTO
@@ -227,7 +233,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 Number(a.precio) - Number(b.precio)
             );
 
-        } else if (orden === "mayor") {
+        } else if (orden === "mayor-precio") {
 
             lista.sort((a, b) =>
                 Number(b.precio) - Number(a.precio)

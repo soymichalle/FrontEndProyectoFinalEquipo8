@@ -1094,3 +1094,135 @@ input {
   height: 28px;
   object-fit: contain;
 }
+
+/* RANGE - FILTRO DE PRECIO */
+/* RANGE */
+.form-range,
+input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    background: var(--crema-suave);
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* Eliminar sombra azul de Bootstrap */
+.form-range:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* TRACK - CHROME, EDGE, SAFARI */
+.form-range::-webkit-slider-runnable-track {
+    height: 6px;
+    background: var(--crema-suave);
+    border-radius: 20px;
+}
+
+/* THUMB - CHROME, EDGE, SAFARI */
+.form-range::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;
+
+    background: var(--terracota);
+    border: 3px solid var(--blanco-marfil);
+    border-radius: 50%;
+
+    box-shadow: 0 2px 5px rgba(0,0,0,.25);
+    transition: transform .2s ease;
+}
+
+.form-range::-webkit-slider-thumb:hover {
+    background: var(--verde-oliva);
+    transform: scale(1.15);
+}
+
+/* FIREFOX */
+.form-range::-moz-range-track {
+    height: 6px;
+    background: var(--crema-suave);
+    border-radius: 20px;
+}
+
+.form-range::-moz-range-progress {
+    height: 6px;
+    background: var(--terracota);
+    border-radius: 20px;
+}
+
+.form-range::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+
+    background: var(--terracota);
+    border: 3px solid var(--blanco-marfil);
+    border-radius: 50%;
+
+    box-shadow: 0 2px 5px rgba(0,0,0,.25);
+}
+
+/* ACCESIBILIDAD */
+.form-range:focus-visible {
+    outline: 2px solid var(--terracota);
+    outline-offset: 5px;
+}
+
+/* BUSCADOR DEL CATÁLOGO */
+#input-buscar-catalogo.form-control {
+    background-color: var(--blanco-marfil);
+    color: var(--vino-tinto);
+    border: 1px solid var(--crema-suave);
+    border-radius: 20px;
+    font-family: var(--font-text);
+    font-size: 0.85rem;
+    box-shadow: none;
+    outline: none;
+}
+
+/* SELECTOR DE ORDENAMIENTO */
+#select-ordenar-catalogo.form-select {
+    background-color: var(--blanco-marfil);
+    color: var(--vino-tinto);
+    border: 1px solid var(--crema-suave);
+    border-radius: 20px;
+    font-family: var(--font-text);
+    font-size: 0.85rem;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+/* CONTENEDOR CON SCROLL */
+.catalogo-scroll {
+    max-height: 70vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px;
+    padding-right: 15px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--terracota) rgba(239, 210, 175, 0.15);
+}
+
+/* SCROLLCITO */
+.catalogo-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+
+.catalogo-scroll::-webkit-scrollbar-track {
+    background: rgba(239, 210, 175, 0.12);
+    border-radius: 20px;
+}
+
+.catalogo-scroll::-webkit-scrollbar-thumb {
+    background: var(--terracota);
+    border-radius: 20px;
+}
+
+.catalogo-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--crema-suave);
+}
