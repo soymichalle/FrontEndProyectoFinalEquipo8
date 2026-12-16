@@ -12,6 +12,7 @@ const enlaceRecuperar = document.querySelector("#enlace-recuperar-contrasena");
 
 const btnOjo = document.getElementById('boton-ojo');
 const icono = btnOjo.querySelector('i');
+const formularioLogin = document.querySelector("#formulario-login");
 
 // * Evento para mostrar u ocultar contraseña
 btnOjo.addEventListener('click', () => {
@@ -80,8 +81,9 @@ enlaceRecuperar.addEventListener("click", async (e) => {
 
 });
 
-// * Evento para iniciar sesion
-btnIniciarSesion.addEventListener("click", async (e) => {
+
+// * Evento para iniciar sesión
+formularioLogin.addEventListener("submit", async (e) => {
 
     e.preventDefault();
 
@@ -89,16 +91,18 @@ btnIniciarSesion.addEventListener("click", async (e) => {
     const correo = email.value.trim().toLowerCase();
     const clave = contrasena.value;
 
-    // * Se validan campos vacíos
-    if (correo === "" || clave.trim() === "") {
-        notificarError("Oh-uh! No has digitado todos los campos. Por favor, valida.");
+    // * Validar campos vacíos
+    if (!correo || !clave.trim()) {
+        notificarError(
+            "Oh-uh! No has digitado todos los campos. Por favor, valida."
+        );
         return;
     }
 
-    // * Se valida el formato del correo
+    // * Validar formato del correo
     const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!regexEmail.test(email.value.trim())) {
+    if (!regexEmail.test(correo)) {
         notificarError("El correo electrónico no tiene un formato válido.");
         return;
     }
@@ -114,7 +118,8 @@ btnIniciarSesion.addEventListener("click", async (e) => {
             cuerpo: {
                 correoElectronico: correo,
                 contrasena: clave
-            }
+            },
+            incluirToken: false
         });
 
         // * Validar respuesta del backend
@@ -122,36 +127,37 @@ btnIniciarSesion.addEventListener("click", async (e) => {
             throw new Error("El servidor no devolvió un token válido.");
         }
 
-        // * Guardar únicamente el JWT
+        // * Guardar JWT
         guardarToken(respuesta.token);
 
-        // * Confirmar autenticación
+        // * Guardar preferencia de correo
+        if (recordar.checked) {
+            localStorage.setItem("correoRecordado", correo);
+        } else {
+            localStorage.removeItem("correoRecordado");
+        }
+
+        // * Notificar inicio de sesión exitoso
         notificarExito("¡Inicio de sesión exitoso!");
 
         // * Redireccionar según permisos
         setTimeout(() => {
             window.location.href = paginaSiguiente();
-        }, 1200);
+        }, 1800);
 
     } catch (error) {
-        
+
         console.error("Error al iniciar sesión:", error);
-        notificarError(error.message || "No fue posible iniciar sesión.");
+
+        notificarError(
+            error.message || "No fue posible iniciar sesión."
+        );
 
     } finally {
 
         btnIniciarSesion.disabled = false;
 
     }
-
-    // * Se guarda o elimina el correo según la preferencia
-    if (recordar.checked) {
-        localStorage.setItem("correoRecordado", email.value.trim());
-    } else {
-        localStorage.removeItem("correoRecordado");
-    }
-
-    notificarExito("¡Inicio de sesión exitoso!");
 
 });
 
