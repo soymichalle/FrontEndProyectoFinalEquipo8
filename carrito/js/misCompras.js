@@ -101,11 +101,17 @@ export function renderizarMisCompras() {
 
     if (compras.length === 0) {
         contenedor.innerHTML = `
-            <div class="text-center py-5">
-                <p class="mb-1 fw-semibold">Aún no tienes compras registradas.</p>
-                <small class="text-muted">Cuando finalices un pedido, aparecerá aquí con sus productos.</small>
-            </div>
-        `;
+        <div class="text-center py-5">
+            <i class="bi bi-bag-x fs-1 texto-terracota mb-3"></i>
+
+            <h5 class="fw-bold texto-vino">Aún no tienes compras registradas.</h5>
+            <small class="text-muted">Cuando finalices un pedido, aparecerá aquí con sus productos.</small>
+
+            <p class="text-muted mb-0">
+                ¡Intenta empezar una y descubre nuestros vinos!
+            </p>
+        </div>
+    `;
         return;
     }
 
