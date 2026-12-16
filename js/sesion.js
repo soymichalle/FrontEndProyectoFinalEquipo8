@@ -68,7 +68,8 @@ function leerDatos(token) {
 
         return JSON.parse(texto);
 
-    } catch {
+    } catch (error) 
+    {
         console.error("Error al interpretar JWT:", error);
 
         return null;
