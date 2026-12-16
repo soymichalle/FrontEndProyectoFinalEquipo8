@@ -117,8 +117,8 @@ formularioLogin.addEventListener("submit", async (e) => {
         const respuesta = await pedir("/api/auth/login", {
             metodo: "POST",
             cuerpo: {
-                email: correo,
-                password: clave
+                correoElectronico: correo,
+                contrasena: clave
             },
             incluirToken: false
         });
