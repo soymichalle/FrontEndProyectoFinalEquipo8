@@ -30,7 +30,7 @@ export async function pedir(ruta, { metodo = 'GET', cuerpo, incluirToken = true 
             body: cuerpo !== undefined ? JSON.stringify(cuerpo) : undefined
         });
     } catch {
-        throw new ErrorApi(0, 'No se pudo hablar con la API. Puede estar apagada, despertando en Render (tarda hasta un minuto) o bloqueando este sitio por CORS. Abre la consola con F12 para ver cuál es.');
+        throw new ErrorApi(0, 'No se pudo hablar con la API.');
     }
 
     const tipoContenido = respuesta.headers.get("content-type") || "";
