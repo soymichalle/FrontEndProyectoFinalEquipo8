@@ -7,7 +7,6 @@ import {
 
 // Importa las funciones para abrir y activar el historial de compras realizadas
 import {
-    inicializarBotonesMisCompras,
     abrirModalMisCompras
 } from "../carrito/js/misCompras.js";
 
@@ -194,7 +193,6 @@ export function abrirCarritoLateral() {
 document.addEventListener("DOMContentLoaded", () => {
     crearOffcanvasCarrito();
     renderizarCarritoLateral();
-    inicializarBotonesMisCompras();
 
     document.addEventListener("click", (event) => {
         // Abrir panel lateral al dar clic en el carrito del header

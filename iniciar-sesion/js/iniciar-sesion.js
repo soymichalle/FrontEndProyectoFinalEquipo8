@@ -107,52 +107,58 @@ formularioLogin.addEventListener("submit", async (e) => {
         return;
     }
 
+
     try {
-
-        // * Evitar múltiples solicitudes
-        btnIniciarSesion.disabled = true;
-
-        // * Consumir endpoint de autenticación
         const respuesta = await pedir("/api/auth/login", {
             metodo: "POST",
-            cuerpo: {
-                correoElectronico: correo,
-                contrasena: clave
-            },
+            cuerpo: { email, password },
             incluirToken: false
         });
 
-        // * Validar respuesta del backend
+        // Validar respuesta del backend
         if (!respuesta?.token) {
-            throw new Error("El servidor no devolvió un token válido.");
+            throw new Error("La respuesta no contiene un token válido.");
         }
 
-        // * Guardar JWT
         guardarToken(respuesta.token);
 
-        // * Guardar preferencia de correo
-        if (recordar.checked) {
-            localStorage.setItem("correoRecordado", correo);
-        } else {
-            localStorage.removeItem("correoRecordado");
+        const usuario = usuarioActual();
+
+        if (!usuario) {
+            cerrarSesion();
+            throw new Error("No fue posible validar la sesión.");
         }
 
-        // * Notificar inicio de sesión exitoso
         notificarExito("¡Inicio de sesión exitoso!");
 
-        // * Redireccionar según permisos
-        setTimeout(() => {
-            window.location.href = paginaSiguiente();
-        }, 1800);
+        // Continuar con la redirección según permisos
 
     } catch (error) {
 
-        console.error("Error al iniciar sesión:", error);
+        if (error instanceof ErrorApi) {
 
-        notificarError(
-            error.message || "No fue posible iniciar sesión."
-        );
+            if (error.status === 401) {
+                notificarError("Usuario o contraseña inválidos.");
+                return;
+            }
 
+            if (error.status === 0) {
+                notificarError("No fue posible conectar con el servidor.");
+                return;
+            }
+
+            notificarError(
+                error.status >= 500
+                    ? "Tenemos problemas en el servidor. Inténtalo más tarde."
+                    : error.message
+            );
+
+            return;
+        }
+
+        notificarError("Ocurrió un error inesperado al iniciar sesión.");
+        console.error(error);
+        
     } finally {
 
         btnIniciarSesion.disabled = false;
