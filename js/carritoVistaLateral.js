@@ -5,6 +5,12 @@ import {
     disminuirCantidad
 } from "../carrito/js/carrito.js";
 
+// Importa las funciones para abrir y activar el historial de compras realizadas
+import {
+    inicializarBotonesMisCompras,
+    abrirModalMisCompras
+} from "../carrito/js/misCompras.js";
+
 // Calcula si estamos en una subcarpeta (/registro/, /carrito/, /admin/)
 function obtenerRutaBase() {
     const ruta = window.location.pathname;
@@ -188,6 +194,7 @@ export function abrirCarritoLateral() {
 document.addEventListener("DOMContentLoaded", () => {
     crearOffcanvasCarrito();
     renderizarCarritoLateral();
+    inicializarBotonesMisCompras();
 
     document.addEventListener("click", (event) => {
         // Abrir panel lateral al dar clic en el carrito del header
@@ -238,5 +245,22 @@ document.addEventListener("DOMContentLoaded", () => {
             eliminarDelCarrito(id);
             renderizarCarritoLateral();
         }
+
+        // Abrir modal de "Mis compras" desde cualquier botón con data-accion="mis-compras"
+        const btnMisCompras = event.target.closest('[data-accion="mis-compras"]');
+        if (btnMisCompras) {
+            event.preventDefault();
+
+            const offcanvasEl = document.getElementById("offcanvasCarrito");
+            if (offcanvasEl && window.bootstrap?.Offcanvas) {
+                const instanciaOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasEl);
+                if (instanciaOffcanvas) {
+                    instanciaOffcanvas.hide();
+                }
+            }
+
+            abrirModalMisCompras();
+        }
+        
     });
 });
