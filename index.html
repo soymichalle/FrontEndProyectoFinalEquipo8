@@ -633,6 +633,37 @@
         });
     </script>
 
+        <!-- Advertencia compacta de edad al abrir la página -->
+    <div id="bv-edad-overlay" class="bv-edad-overlay" role="dialog" aria-modal="true" aria-labelledby="bv-edad-titulo" hidden>
+        <div class="bv-edad-card cristal text-center p-4 p-sm-5 rounded-4 shadow-lg">
+            <span class="pastillaValle badge text-dark text-uppercase px-3 py-2 mb-3 rounded-pill">
+                BoronVino · Valle del Cauca
+            </span>
+
+            <h2 id="bv-edad-titulo" class="h4 fw-bold text-white mb-2">
+                ¿Eres menor de edad?
+            </h2>
+
+            <p class="small text-white-50 mb-4">
+                Está prohibido el exceso de menores. Confirma tu mayoría de edad para continuar explorando nuestros vinos artesanales.
+            </p>
+
+            <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
+                <button type="button" id="btn-soy-mayor" class="btn btn-terracota px-4 py-2 fw-semibold">
+                    No, soy mayor de edad
+                </button>
+                <button type="button" id="btn-soy-menor" class="btn btn-outline-light px-4 py-2">
+                    Sí, soy menor
+                </button>
+            </div>
+
+            <p id="bv-edad-aviso" class="small text-warning mt-3 mb-0" hidden>
+                El acceso a este sitio está restringido a mayores de edad.
+            </p>
+        </div>
+    </div>
+
+
 </body>
 
 </html>

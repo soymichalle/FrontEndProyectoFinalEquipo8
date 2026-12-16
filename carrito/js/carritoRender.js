@@ -5,6 +5,9 @@ import { usuarioActual } from "../../js/sesion.js";
 import { obtenerCarrito, calcularSubtotal, calcularTotal, eliminarProducto, vaciarCarrito, aumentarCantidad, disminuirCantidad, guardarCarrito, formatearPrecio } from "./carrito.js";
 import { renderizarCarritoLateral } from "../../js/carritoVistaLateral.js";
 import { notificarExito } from "../../js/alertas.js";
+// Importa la función para guardar la compra en el historial
+import { guardarCompraEnHistorial } from "./misCompras.js";
+
 
 const btnPagar = document.getElementById("btn-pagar");
 const modalElemento = document.getElementById("modalConfirmarPedido");
@@ -249,7 +252,14 @@ document.getElementById("btn-confirmar-pedido")
         // ! Por ahora no se procesa ningún pago.
         // ! Solo se confirma la recepción de la solicitud.
 
-        // * Se limpia el carrito en localStorage
+        // * Se obtienen los productos y el total actual antes de vaciar el carrito
+        const carritoActual = obtenerCarrito();
+        const envio = carritoActual.length > 0 ? 10000 : 0;
+        const totalCompra = calcularTotal() + envio;
+
+        // * Se guarda el pedido en el historial de "Mis compras"
+        guardarCompraEnHistorial(carritoActual, totalCompra);
+        
         guardarCarrito([]);
 
         actualizarVista();
