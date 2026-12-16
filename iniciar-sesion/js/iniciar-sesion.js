@@ -1,7 +1,7 @@
 // * Se importan las librerias requeridas
 import { notificarError, notificarExito, solicitarCorreoRecuperacion, solicitarNuevaContrasena } from "../../js/alertas.js";
-import { pedir } from "../../js/api.js";
-import { guardarToken, usuarioActual } from "../../js/sesion.js";
+import { pedir, ErrorApi } from "../../js/api.js";
+import { guardarToken, usuarioActual, cerrarSesion } from "../../js/sesion.js";
 
 // * Se definen variables
 const email = document.querySelector("#login-email");
@@ -81,6 +81,7 @@ enlaceRecuperar.addEventListener("click", async (e) => {
 
 });
 
+// * Evento para iniciar sesión
 
 // * Evento para iniciar sesión
 formularioLogin.addEventListener("submit", async (e) => {
@@ -107,21 +108,30 @@ formularioLogin.addEventListener("submit", async (e) => {
         return;
     }
 
+    // * Evitar múltiples solicitudes
+    btnIniciarSesion.disabled = true;
 
     try {
+
+        // * Solicitar autenticación al backend
         const respuesta = await pedir("/api/auth/login", {
             metodo: "POST",
-            cuerpo: { email, password },
+            cuerpo: {
+                email: correo,
+                password: clave
+            },
             incluirToken: false
         });
 
-        // Validar respuesta del backend
+        // * Validar existencia del token
         if (!respuesta?.token) {
             throw new Error("La respuesta no contiene un token válido.");
         }
 
+        // * Guardar token de sesión
         guardarToken(respuesta.token);
 
+        // * Obtener información del usuario
         const usuario = usuarioActual();
 
         if (!usuario) {
@@ -129,11 +139,24 @@ formularioLogin.addEventListener("submit", async (e) => {
             throw new Error("No fue posible validar la sesión.");
         }
 
+        // * Recordar correo si está seleccionado
+        if (recordar.checked) {
+            localStorage.setItem("correo_recordado", correo);
+        } else {
+            localStorage.removeItem("correo_recordado");
+        }
+
+        // * Notificar inicio exitoso
         notificarExito("¡Inicio de sesión exitoso!");
 
-        // Continuar con la redirección según permisos
+        // * Redireccionar según permisos
+        setTimeout(() => {
+            window.location.href = paginaSiguiente();
+        }, 1500);
 
     } catch (error) {
+
+        console.error("Error al iniciar sesión:", error);
 
         if (error instanceof ErrorApi) {
 
@@ -147,18 +170,21 @@ formularioLogin.addEventListener("submit", async (e) => {
                 return;
             }
 
-            notificarError(
-                error.status >= 500
-                    ? "Tenemos problemas en el servidor. Inténtalo más tarde."
-                    : error.message
-            );
+            if (error.status >= 500) {
+                notificarError(
+                    "Tenemos problemas en el servidor. Inténtalo más tarde."
+                );
+                return;
+            }
 
+            notificarError(error.message);
             return;
         }
 
-        notificarError("Ocurrió un error inesperado al iniciar sesión.");
-        console.error(error);
-        
+        notificarError(
+            "Ocurrió un error inesperado al iniciar sesión."
+        );
+
     } finally {
 
         btnIniciarSesion.disabled = false;
