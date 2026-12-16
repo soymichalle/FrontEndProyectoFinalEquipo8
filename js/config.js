@@ -4,4 +4,4 @@ export const API_URL = "https://boronvinobackend.onrender.com";
     // ? 'http://localhost:8080'
    // 'https://boronvinobackend.onrender.com';
 
-console.log("URL final:", `${API_URL}/api/auth/registro`);
+// console.log("URL final:", `${API_URL}/api/auth/registro`);

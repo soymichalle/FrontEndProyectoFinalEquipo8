@@ -5,7 +5,7 @@ export function notificarExito(mensaje) {
 
     Swal.fire({
         toast: true,
-        position: "top-end",
+        position: "bottom-start",
         icon: "success",
         title: mensaje,
         showConfirmButton: false,
@@ -25,7 +25,7 @@ export function notificarError(mensaje) {
 
     Swal.fire({
         toast: true,
-        position: "top-end",
+        position: "bottom-start",
         icon: "error",
         title: mensaje,
         showConfirmButton: false,
