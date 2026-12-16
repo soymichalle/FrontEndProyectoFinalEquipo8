@@ -404,6 +404,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 inputBuscar.value = "";
             }
 
+            // Quita el #hash de la URL sin recargar la página
+            history.replaceState(
+                null,
+                "",
+                window.location.pathname + window.location.search
+            );
+
             aplicarFiltros();
 
         });
@@ -439,8 +446,26 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+        function aplicarCategoriaDesdeHash() {
+        const hash = normalizarTexto(window.location.hash.replace("#", ""));
+        if (!hash) return;
+
+        const checkboxes = [...document.querySelectorAll('input[name="categoria"]')];
+        const checkboxObjetivo = checkboxes.find(
+            input => normalizarTexto(input.value) === hash || normalizarTexto(input.id) === hash
+        );
+
+        if (checkboxObjetivo) {
+            checkboxes.forEach(input => {
+                input.checked = false;
+            });
+            checkboxObjetivo.checked = true;
+        }
+    }
+
     // Ejecutar al cargar la vista
     mostrarProveedores();
+    aplicarCategoriaDesdeHash();
     aplicarFiltros();
 
 });
