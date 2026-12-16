@@ -701,7 +701,7 @@ input {
   display: flex;
   align-items: flex-end;
 
-  background-image: url("img-productores/prod-1.png");
+  background-image: url("imagenes/images-productores/prod-1.png");
   background-size: cover;
   background-position: center 15%;
   background-repeat: no-repeat;

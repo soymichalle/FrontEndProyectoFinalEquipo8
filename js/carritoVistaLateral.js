@@ -8,7 +8,7 @@ import {
 // Calcula si estamos en una subcarpeta (/registro/, /carrito/, /admin/)
 function obtenerRutaBase() {
     const ruta = window.location.pathname;
-    if (ruta.includes("/registro/") || ruta.includes("/carrito/") || ruta.includes("/admin/")) {
+    if (ruta.includes("/registro/") || ruta.includes("/iniciar-sesion/") || ruta.includes("/carrito/") || ruta.includes("/admin/")) {
         return "../";
     }
     return "./";
@@ -131,11 +131,12 @@ export function renderizarCarritoLateral() {
 
     carrito.forEach(vino => {
         const subtotal = Number(vino.precio) * Number(vino.cantidad);
-        let imagen = vino.imagen || `${base}assets/imagenes/default.jpg`;
+        let imagen = vino.imagen || "assets/imagenes/default.jpg";
 
-        if (base === "../" && imagen.startsWith("assets/")) {
-            imagen = `../${imagen}`;
-        }
+        // * Normaliza la ruta para utilizar la ubicación correcta
+        imagen = imagen.replace(/^(\.\/|\.\.\/)+/, "");
+
+        imagen = `${base}${imagen}`;
 
         const descripcion = vino.descripcion || `${vino.categoria || "Vino artesanal"} - ${vino.proveedor || "BoronVino"}`;
 

@@ -1,6 +1,7 @@
 // * LOGICA PARA PINTAR CARRITO Y RESUMEN EN CARRITO.HTML
 
 // * Se importan los modulos nefcesarios
+import { usuarioActual } from "../../js/sesion.js";
 import { obtenerCarrito, calcularSubtotal, calcularTotal, eliminarProducto, vaciarCarrito, aumentarCantidad, disminuirCantidad, guardarCarrito, formatearPrecio } from "./carrito.js";
 import { renderizarCarritoLateral } from "../../js/carritoVistaLateral.js";
 import { notificarExito } from "../../js/alertas.js";
@@ -192,18 +193,10 @@ btnPagar.addEventListener("click", async () => {
     if (carrito.length === 0) return;
 
     // * Se verifica si existe una sesión activa
-    let sesionActiva = null;
-
-    try {
-        sesionActiva = JSON.parse(
-            localStorage.getItem("usuarioSesion")
-        );
-    } catch (error) {
-        console.error("Error al consultar la sesión:", error);
-    }
+    const sesionActiva = usuarioActual();
 
     // * Si no hay usuario autenticado, se solicita iniciar sesión o registrarse
-    if (!sesionActiva || !sesionActiva.email) {
+    if (!sesionActiva) {
 
         const resultado = await Swal.fire({
             title: "¡Un momento!",
